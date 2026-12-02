@@ -266,57 +266,6 @@
       .feature strong { display: block; font-size: 1.02rem; line-height: 1.6; }
       .feature span { color: var(--ink-soft); font-size: 0.9rem; }
 
-      .exam-card {
-        background: linear-gradient(150deg, var(--green-deep), #0b5a41 85%);
-        color: #f4ecd8;
-        border-radius: var(--radius);
-        box-shadow: var(--shadow);
-        padding: 28px;
-        position: relative; overflow: hidden;
-      }
-      @media (prefers-color-scheme: dark) {
-        .exam-card { background: linear-gradient(150deg, #0a2e22, #0b5a41 85%); }
-      }
-      .exam-card::before {
-        content: "";
-        position: absolute; inset: 0;
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23c9a227' stroke-opacity='0.13'%3E%3Cpath d='M36 6 L44 28 L66 36 L44 44 L36 66 L28 44 L6 36 L28 28 Z'/%3E%3Ccircle cx='36' cy='36' r='7'/%3E%3C/g%3E%3C/svg%3E");
-        background-size: 72px 72px;
-        pointer-events: none;
-      }
-      .exam-card > * { position: relative; }
-      .exam-card h3 { font-size: 1.6rem; margin: 10px 0 12px; line-height: 1.6; }
-      .exam-meta {
-        display: flex; flex-wrap: wrap; gap: 8px;
-        margin-bottom: 20px; font-size: 0.93rem;
-      }
-      .exam-meta span {
-        display: inline-flex; align-items: center; gap: 7px;
-        border: 1px solid rgba(233, 217, 172, 0.4);
-        border-radius: 999px; padding: 3px 14px;
-      }
-      .exam-meta svg { color: #e6c65c; flex: none; }
-
-      .status-box {
-        background: rgba(0, 0, 0, 0.28);
-        border: 1px solid rgba(233, 217, 172, 0.35);
-        border-radius: 12px;
-        padding: 16px 20px;
-        margin-bottom: 22px;
-        max-width: 560px;
-      }
-      .status-box .status-label { font-weight: 700; font-size: 1.02rem; margin-bottom: 4px; }
-      .status-box .status-label.live { color: #7fe3b6; }
-      .status-box .status-label.ended { color: #f0a294; }
-      .countdown {
-        font-variant-numeric: tabular-nums;
-        font-size: 1.7rem; font-weight: 700; letter-spacing: 1px;
-        direction: ltr; text-align: end;
-        color: #ffe9a8;
-        line-height: 1.4;
-      }
-      .countdown small { font-size: 0.8rem; letter-spacing: 0; color: #cdbf9c; display: block; direction: rtl; }
-
       /* ---------- Steps ---------- */
       .steps { display: grid; gap: 14px; grid-template-columns: 1fr; }
       @media (min-width: 560px) { .steps { grid-template-columns: repeat(2, 1fr); } }
@@ -667,37 +616,6 @@
           </div>
         </div>
 
-        <article class="exam-card">
-          <span class="badge live">الامتحان الحالي</span>
-          <h3>امتحان المصدر — الوحدة الأولى</h3>
-          <div class="exam-meta">
-            <span>
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
-              الأربعاء 2 ديسمبر
-            </span>
-            <span>
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-              من 8 لـ 10 بالليل — القاهرة
-            </span>
-            <span>
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v3M18.4 5.6l-2.1 2.1M21 12h-3M5.6 5.6l2.1 2.1M3 12h3"/><circle cx="12" cy="14" r="6"/></svg>
-              30 دقيقة من لحظة البدء
-            </span>
-          </div>
-
-          <div class="status-box" id="exam-status" aria-live="polite">
-            <div class="status-label" id="status-label">بنحسب حالة الامتحان…</div>
-            <div class="countdown" id="countdown" hidden>
-              <span id="cd-value">--:--:--</span>
-              <small id="cd-caption"></small>
-            </div>
-          </div>
-
-          <a class="btn gold" id="exam-link" href="https://hamzasaleh982.github.io/alsiddiq-history/">
-            ادخل الامتحان
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
-          </a>
-        </article>
       </section>
 
       <!-- ===================== How to subscribe ===================== -->
@@ -716,7 +634,7 @@
           <div class="step">
             <div class="num">٢</div>
             <h4>جرّب التسميع</h4>
-            <p>حل الامتحان الإلكتروني الحالي</p>
+            <p>امتحان إلكتروني بعد كل درس</p>
           </div>
           <div class="step">
             <div class="num">٣</div>
@@ -858,7 +776,6 @@
         <div class="links">
           <a href="https://www.youtube.com/channel/UCcH4kQdZJrIWJ2GOe49z3Ww">قناة اليوتيوب</a>
           <a href="https://www.facebook.com/profile.php?id=61578315181845">صفحة الفيسبوك</a>
-          <a href="https://hamzasaleh982.github.io/alsiddiq-history/">امتحان المصدر — الوحدة الأولى</a>
         </div>
         <div>الصِّدِّيق في التاريخ — أ. حمزة صالح · تاريخ البكالوريا</div>
       </div>
@@ -871,7 +788,7 @@
         track.innerHTML += track.innerHTML;
       })();
 
-      // ----- External links (YouTube, Facebook, exam) -----
+      // ----- External links (YouTube, Facebook) -----
       // The page runs inside an embedded webview where plain target="_blank"
       // taps get swallowed. Open outbound links with fallbacks instead:
       // new window -> break out to the top page -> navigate this view.
@@ -890,48 +807,6 @@
           try { window.top.location.href = href; return; } catch (err) { /* sandboxed */ }
           window.location.href = href;
         });
-      })();
-
-      // ----- Exam status / countdown -----
-      // Exam window: Wed 2 Dec 2026, 20:00–22:00 Africa/Cairo (UTC+2) = 18:00–20:00 UTC.
-      (function () {
-        var START = Date.UTC(2026, 11, 2, 18, 0, 0);
-        var END = Date.UTC(2026, 11, 2, 20, 0, 0);
-        var label = document.getElementById("status-label");
-        var cd = document.getElementById("countdown");
-        var cdValue = document.getElementById("cd-value");
-        var cdCaption = document.getElementById("cd-caption");
-
-        function pad(n) { return (n < 10 ? "0" : "") + n; }
-        function fmt(ms) {
-          var s = Math.max(0, Math.floor(ms / 1000));
-          var h = Math.floor(s / 3600);
-          var m = Math.floor((s % 3600) / 60);
-          var sec = s % 60;
-          return pad(h) + ":" + pad(m) + ":" + pad(sec);
-        }
-        function tick() {
-          var now = Date.now();
-          label.className = "status-label";
-          if (now < START) {
-            label.textContent = "الامتحان لم يبدأ بعد — بيفتح النهارده الساعة 8 بالليل";
-            cd.hidden = false;
-            cdValue.textContent = fmt(START - now);
-            cdCaption.textContent = "الوقت المتبقي على فتح الامتحان (ساعة : دقيقة : ثانية)";
-          } else if (now < END) {
-            label.textContent = "الامتحان شغال دلوقتي — ادخل واكتب اسمك وابدأ";
-            label.classList.add("live");
-            cd.hidden = false;
-            cdValue.textContent = fmt(END - now);
-            cdCaption.textContent = "الوقت المتبقي قبل ما الامتحان يقفل الساعة 10 (ساعة : دقيقة : ثانية)";
-          } else {
-            label.textContent = "انتهى وقت الامتحان — الدرجات اتسجلت عند الأستاذ";
-            label.classList.add("ended");
-            cd.hidden = true;
-          }
-        }
-        tick();
-        setInterval(tick, 1000);
       })();
 
       // ----- Registration form -----

@@ -1,0 +1,1045 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>الصِّدِّيق في التاريخ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f6f1e6;
+        --surface: #fffdf6;
+        --surface-2: #efe7d3;
+        --ink: #1d2a23;
+        --ink-soft: #4c5a51;
+        --green: #0b5a41;
+        --green-deep: #073d2c;
+        --gold: #b8891d;
+        --gold-bright: #c9a227;
+        --gold-soft: #e9d9ac;
+        --line: #ddd2b8;
+        --shadow: 0 10px 30px rgba(7, 61, 44, 0.1);
+        --radius: 14px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0d1411;
+          --surface: #16211b;
+          --surface-2: #1d2c24;
+          --ink: #ede7d8;
+          --ink-soft: #a9b4aa;
+          --green: #2fae83;
+          --green-deep: #0a2e22;
+          --gold: #d9b64a;
+          --gold-bright: #c9a227;
+          --gold-soft: #4a3f22;
+          --line: #2c3d33;
+          --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "IBM Plex Sans Arabic", system-ui, sans-serif;
+        line-height: 1.8;
+        -webkit-font-smoothing: antialiased;
+      }
+      h1, h2, h3, .serif { font-family: "Amiri", serif; }
+      a { color: var(--green); }
+      button, a.btn, a.card-btn { min-height: 2.75rem; }
+      a:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+      .wrap { max-width: 1060px; margin: 0 auto; padding: 0 20px; }
+
+      /* ---------- Hero ---------- */
+      .hero {
+        background:
+          radial-gradient(ellipse 60% 90% at 85% -10%, rgba(201, 162, 39, 0.22), transparent 60%),
+          linear-gradient(160deg, var(--green-deep), #0b5a41 78%);
+        color: #f4ecd8;
+        position: relative;
+        overflow: hidden;
+      }
+      .hero::before {
+        content: "";
+        position: absolute; inset: 0;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23c9a227' stroke-opacity='0.16'%3E%3Cpath d='M36 6 L44 28 L66 36 L44 44 L36 66 L28 44 L6 36 L28 28 Z'/%3E%3Ccircle cx='36' cy='36' r='7'/%3E%3C/g%3E%3C/svg%3E");
+        background-size: 72px 72px;
+        pointer-events: none;
+      }
+      .hero-inner { position: relative; padding: 52px 0 44px; text-align: center; }
+      .hero .kicker {
+        display: inline-block;
+        border: 1px solid rgba(233, 217, 172, 0.55);
+        color: var(--gold-soft);
+        border-radius: 999px;
+        padding: 2px 14px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        margin-bottom: 16px;
+      }
+      .hero h1 {
+        font-size: clamp(2.4rem, 6.5vw, 3.9rem);
+        line-height: 1.35;
+        margin: 0 0 6px;
+        font-weight: 700;
+      }
+      .hero h1 .gold { color: #e6c65c; }
+      .hero .tagline {
+        font-family: "Amiri", serif;
+        font-size: clamp(1.15rem, 3.4vw, 1.5rem);
+        color: #ffe9a8;
+        margin: 0 0 4px;
+      }
+      .hero .teacher { color: #cdbf9c; font-size: 0.98rem; margin: 0 0 26px; }
+      .hero-nav { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+      .hero-nav a {
+        display: inline-flex; align-items: center; gap: 8px;
+        text-decoration: none;
+        border-radius: 999px;
+        padding: 9px 24px;
+        font-weight: 700;
+        font-size: 1rem;
+      }
+      .hero-nav a:active { transform: scale(0.97); }
+      .hero-nav a.primary { background: var(--gold-bright); color: #20301f; }
+      .hero-nav a.ghost { border: 1px solid rgba(244, 236, 216, 0.5); color: #f4ecd8; }
+
+      /* ---------- Marquee strip (El-Sultan pattern) ---------- */
+      .marquee {
+        background: var(--green-deep);
+        color: #e9d9ac;
+        overflow: hidden;
+        border-top: 1px solid rgba(233, 217, 172, 0.25);
+        padding: 8px 0;
+        font-weight: 600;
+        font-size: 0.95rem;
+      }
+      .marquee-track {
+        display: flex; gap: 0; width: max-content;
+        animation: slide 30s linear infinite;
+      }
+      .marquee-track span { padding: 0 14px; white-space: nowrap; }
+      .marquee-track i { color: var(--gold-bright); font-style: normal; }
+      @keyframes slide { from { transform: translateX(0); } to { transform: translateX(50%); } }
+      @media (prefers-reduced-motion: reduce) {
+        .marquee-track { animation: none; flex-wrap: wrap; width: auto; justify-content: center; }
+      }
+
+      /* ---------- Sections ---------- */
+      section { padding: 48px 0 4px; }
+      .sec-head { margin-bottom: 20px; text-align: center; }
+      .sec-head h2 {
+        font-size: clamp(1.6rem, 4.5vw, 2.15rem);
+        margin: 0;
+        color: var(--green-deep);
+        line-height: 1.5;
+      }
+      @media (prefers-color-scheme: dark) { .sec-head h2 { color: var(--gold); } }
+      .sec-head .rule {
+        width: 64px; height: 3px; border-radius: 3px;
+        background: var(--gold); margin: 0 auto 10px;
+      }
+
+      .badge {
+        display: inline-block; font-size: 0.8rem; font-weight: 700;
+        border-radius: 6px; padding: 1px 10px;
+      }
+      .badge.free { background: #fdeeda; color: #8a5a00; border: 1px solid #ecc987; }
+      .badge.members { background: var(--green); color: #fdf6df; }
+      .badge.soon { background: var(--surface-2); color: var(--ink-soft); border: 1px solid var(--line); }
+      .badge.live { background: var(--gold-bright); color: #20301f; }
+      @media (prefers-color-scheme: dark) {
+        .badge.free { background: #3d2f10; color: #eec95e; border-color: #6b5518; }
+      }
+
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+        text-decoration: none; font-weight: 700; font-size: 1rem;
+        border-radius: 10px; padding: 10px 24px;
+      }
+      .btn:active { transform: scale(0.97); }
+      button.btn { font-family: inherit; border: none; cursor: pointer; }
+      .btn.green { background: var(--green); color: #fdf6df; }
+      .btn.gold { background: var(--gold-bright); color: #20301f; }
+      .btn.line { border: 1.5px solid var(--green); color: var(--green); background: transparent; }
+      .btn.disabled {
+        border: 1.5px solid var(--line); color: var(--ink-soft);
+        background: var(--surface-2); pointer-events: none;
+      }
+
+      /* ---------- Grade cards ---------- */
+      .grid3 { display: grid; gap: 14px; grid-template-columns: 1fr; }
+      @media (min-width: 760px) { .grid3 { grid-template-columns: repeat(3, 1fr); } }
+      .grade-card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 24px 22px;
+        display: flex; flex-direction: column; gap: 12px;
+      }
+      .grade-card .g-ic {
+        width: 52px; height: 52px; border-radius: 12px;
+        background: var(--green-deep); color: #e6c65c;
+        display: flex; align-items: center; justify-content: center;
+      }
+      .grade-card h3 { margin: 0; font-size: 1.4rem; line-height: 1.5; }
+      .grade-card .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+      .grade-card .chips li {
+        background: var(--surface-2); border: 1px solid var(--line);
+        border-radius: 999px; padding: 1px 12px; font-size: 0.86rem; font-weight: 600;
+        color: var(--ink-soft);
+      }
+      .grade-card .btn { margin-top: auto; }
+
+      /* ---------- Video cards (free vs members) ---------- */
+      .grid2 { display: grid; gap: 14px; grid-template-columns: 1fr; }
+      @media (min-width: 760px) { .grid2 { grid-template-columns: 1fr 1fr; } }
+      .video-card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        overflow: hidden;
+        display: flex; flex-direction: column;
+      }
+      .stage {
+        min-height: 170px;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        text-align: center; gap: 10px; padding: 22px;
+      }
+      .stage.yt {
+        background:
+          radial-gradient(circle at 50% 0%, rgba(201, 162, 39, 0.25), transparent 65%),
+          var(--green-deep);
+        color: #f4ecd8;
+      }
+      .stage.locked { background: var(--surface-2); color: var(--ink-soft); }
+      .stage .play {
+        width: 60px; height: 60px; border-radius: 50%;
+        background: #c0392b; color: #fff;
+        display: flex; align-items: center; justify-content: center;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.35);
+      }
+      .stage .lock-ic {
+        width: 60px; height: 60px; border-radius: 50%;
+        background: var(--surface); border: 1px solid var(--line);
+        display: flex; align-items: center; justify-content: center; color: var(--gold);
+      }
+      .stage strong { font-size: 1.02rem; }
+      .video-card .v-body {
+        padding: 20px 22px 24px;
+        display: flex; flex-direction: column; gap: 10px; flex: 1;
+      }
+      .video-card h3 { margin: 0; font-size: 1.35rem; line-height: 1.5; }
+      .video-card .btn { margin-top: auto; align-self: flex-start; }
+
+      /* ---------- Exam features + card ---------- */
+      .features { display: grid; gap: 14px; grid-template-columns: 1fr; margin-bottom: 16px; }
+      @media (min-width: 760px) { .features { grid-template-columns: repeat(3, 1fr); } }
+      .feature {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 18px 20px;
+        display: flex; align-items: center; gap: 14px;
+      }
+      .feature .f-ic {
+        flex: none;
+        width: 46px; height: 46px; border-radius: 50%;
+        background: var(--surface-2); border: 1px solid var(--line);
+        color: var(--gold);
+        display: flex; align-items: center; justify-content: center;
+      }
+      .feature strong { display: block; font-size: 1.02rem; line-height: 1.6; }
+      .feature span { color: var(--ink-soft); font-size: 0.9rem; }
+
+      .exam-card {
+        background: linear-gradient(150deg, var(--green-deep), #0b5a41 85%);
+        color: #f4ecd8;
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 28px;
+        position: relative; overflow: hidden;
+      }
+      @media (prefers-color-scheme: dark) {
+        .exam-card { background: linear-gradient(150deg, #0a2e22, #0b5a41 85%); }
+      }
+      .exam-card::before {
+        content: "";
+        position: absolute; inset: 0;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23c9a227' stroke-opacity='0.13'%3E%3Cpath d='M36 6 L44 28 L66 36 L44 44 L36 66 L28 44 L6 36 L28 28 Z'/%3E%3Ccircle cx='36' cy='36' r='7'/%3E%3C/g%3E%3C/svg%3E");
+        background-size: 72px 72px;
+        pointer-events: none;
+      }
+      .exam-card > * { position: relative; }
+      .exam-card h3 { font-size: 1.6rem; margin: 10px 0 12px; line-height: 1.6; }
+      .exam-meta {
+        display: flex; flex-wrap: wrap; gap: 8px;
+        margin-bottom: 20px; font-size: 0.93rem;
+      }
+      .exam-meta span {
+        display: inline-flex; align-items: center; gap: 7px;
+        border: 1px solid rgba(233, 217, 172, 0.4);
+        border-radius: 999px; padding: 3px 14px;
+      }
+      .exam-meta svg { color: #e6c65c; flex: none; }
+
+      .status-box {
+        background: rgba(0, 0, 0, 0.28);
+        border: 1px solid rgba(233, 217, 172, 0.35);
+        border-radius: 12px;
+        padding: 16px 20px;
+        margin-bottom: 22px;
+        max-width: 560px;
+      }
+      .status-box .status-label { font-weight: 700; font-size: 1.02rem; margin-bottom: 4px; }
+      .status-box .status-label.live { color: #7fe3b6; }
+      .status-box .status-label.ended { color: #f0a294; }
+      .countdown {
+        font-variant-numeric: tabular-nums;
+        font-size: 1.7rem; font-weight: 700; letter-spacing: 1px;
+        direction: ltr; text-align: end;
+        color: #ffe9a8;
+        line-height: 1.4;
+      }
+      .countdown small { font-size: 0.8rem; letter-spacing: 0; color: #cdbf9c; display: block; direction: rtl; }
+
+      /* ---------- Steps ---------- */
+      .steps { display: grid; gap: 14px; grid-template-columns: 1fr; }
+      @media (min-width: 560px) { .steps { grid-template-columns: repeat(2, 1fr); } }
+      @media (min-width: 900px) { .steps { grid-template-columns: repeat(4, 1fr); } }
+      .step {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 20px;
+        text-align: center;
+      }
+      .step .num {
+        font-family: "Amiri", serif;
+        width: 40px; height: 40px; border-radius: 50%;
+        background: var(--green); color: #fdf6df;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 1.2rem; font-weight: 700; margin: 0 auto 10px;
+      }
+      @media (prefers-color-scheme: dark) { .step .num { color: #0d1411; } }
+      .step h4 { margin: 0 0 2px; font-size: 1.02rem; }
+      .step p { margin: 0; color: var(--ink-soft); font-size: 0.9rem; }
+      .pay-row {
+        display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 16px;
+      }
+      .pay-row span {
+        border: 1px solid var(--line); background: var(--surface);
+        border-radius: 999px; padding: 4px 16px; font-weight: 700; font-size: 0.92rem;
+      }
+
+      /* ---------- Honour board ---------- */
+      .honor {
+        background: var(--surface);
+        border: 1.5px dashed var(--gold);
+        border-radius: var(--radius);
+        padding: 30px 24px;
+        text-align: center;
+      }
+      .honor .h-ic {
+        width: 60px; height: 60px; border-radius: 50%;
+        background: var(--surface-2); border: 1px solid var(--line); color: var(--gold);
+        display: flex; align-items: center; justify-content: center;
+        margin: 0 auto 12px;
+      }
+      .honor h3 { margin: 0 0 2px; font-size: 1.4rem; line-height: 1.6; }
+      .honor p { margin: 0; color: var(--ink-soft); }
+
+      /* ---------- Subscribe strip ---------- */
+      .strip {
+        margin-top: 48px;
+        background: linear-gradient(150deg, var(--green-deep), #0b5a41 85%);
+        color: #f4ecd8;
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 28px;
+        display: flex; flex-wrap: wrap; gap: 16px;
+        align-items: center; justify-content: space-between;
+      }
+      @media (prefers-color-scheme: dark) {
+        .strip { background: linear-gradient(150deg, #0a2e22, #0b5a41 85%); }
+      }
+      .strip h3 { margin: 0; font-size: 1.45rem; line-height: 1.6; }
+
+      footer {
+        margin-top: 52px;
+        border-top: 1px solid var(--line);
+        padding: 24px 0 40px;
+        color: var(--ink-soft);
+        font-size: 0.92rem;
+        text-align: center;
+      }
+      footer .links { display: flex; flex-wrap: wrap; gap: 6px 26px; margin-bottom: 8px; justify-content: center; }
+      footer a { font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; min-height: 2.25rem; }
+      footer a:hover { text-decoration: underline; }
+
+      /* ---------- Registration modal ---------- */
+      .modal-overlay {
+        position: fixed; inset: 0; z-index: 60;
+        background: rgba(10, 25, 18, 0.62);
+        display: flex; align-items: flex-end; justify-content: center;
+        padding: 0;
+      }
+      @media (min-width: 640px) { .modal-overlay { align-items: center; padding: 20px; } }
+      .modal {
+        background: var(--surface);
+        color: var(--ink);
+        width: 100%; max-width: 520px;
+        max-height: 92vh; overflow-y: auto;
+        border-radius: 18px 18px 0 0;
+        box-shadow: var(--shadow);
+        padding: 26px 24px 30px;
+        position: relative;
+      }
+      @media (min-width: 640px) { .modal { border-radius: 18px; } }
+      .modal-close {
+        position: absolute; top: 12px; inset-inline-start: 12px;
+        width: 40px; height: 40px; border-radius: 50%;
+        border: 1px solid var(--line); background: var(--surface-2);
+        color: var(--ink); cursor: pointer;
+        display: flex; align-items: center; justify-content: center;
+      }
+      .modal-close:active { transform: scale(0.94); }
+      .modal h3 { margin: 0 0 4px; font-size: 1.55rem; line-height: 1.5; color: var(--green-deep); }
+      @media (prefers-color-scheme: dark) { .modal h3 { color: var(--gold); } }
+      .modal .sub { margin: 0 0 20px; color: var(--ink-soft); font-size: 0.95rem; }
+      .field { margin-bottom: 14px; }
+      .field label { display: block; font-weight: 700; font-size: 0.95rem; margin-bottom: 5px; }
+      .field label .req { color: #b3261e; }
+      .field input, .field select {
+        width: 100%;
+        font: inherit; font-size: 1rem;
+        color: var(--ink);
+        background: var(--surface);
+        border: 1.5px solid var(--line);
+        border-radius: 10px;
+        padding: 10px 14px;
+        min-height: 2.9rem;
+      }
+      .field input:focus, .field select:focus { outline: 3px solid var(--gold-soft); border-color: var(--gold); }
+      .field input[readonly] {
+        background: var(--surface-2); color: var(--ink-soft);
+        font-weight: 700; cursor: default;
+      }
+      .field .hint { font-size: 0.82rem; color: var(--ink-soft); margin-top: 3px; }
+      .field .err { font-size: 0.85rem; color: #b3261e; font-weight: 600; margin-top: 3px; }
+      @media (prefers-color-scheme: dark) {
+        .field .err, .field label .req { color: #f0a294; }
+      }
+      .field input.invalid { border-color: #b3261e; }
+      .phone-input { direction: ltr; text-align: right; font-variant-numeric: tabular-nums; }
+      .form-alert {
+        border-radius: 10px; padding: 12px 16px; margin-bottom: 16px;
+        font-weight: 600; font-size: 0.95rem;
+      }
+      .form-alert.error { background: #fdecea; color: #8c1d18; border: 1px solid #f0b8b2; }
+      @media (prefers-color-scheme: dark) {
+        .form-alert.error { background: #3d1a16; color: #f0a294; border-color: #6e2f28; }
+      }
+      .modal .submit-btn { width: 100%; border: none; cursor: pointer; font: inherit; margin-top: 6px; }
+      .modal .submit-btn[disabled] { opacity: 0.65; cursor: wait; }
+      .reg-success { text-align: center; padding: 18px 6px 8px; }
+      .reg-success .ok-ic {
+        width: 64px; height: 64px; border-radius: 50%;
+        background: var(--green); color: #fdf6df;
+        display: flex; align-items: center; justify-content: center;
+        margin: 0 auto 14px;
+      }
+      @media (prefers-color-scheme: dark) { .reg-success .ok-ic { color: #0d1411; } }
+      .reg-success h4 { margin: 0 0 6px; font-family: "Amiri", serif; font-size: 1.45rem; line-height: 1.6; }
+      .reg-success p { margin: 0 0 20px; color: var(--ink-soft); }
+      body.modal-open { overflow: hidden; }
+
+      [hidden] { display: none !important; }
+    </style>
+  </head>
+  <body>
+    <!-- ===================== Hero ===================== -->
+    <header class="hero">
+      <div class="wrap hero-inner">
+        <span class="kicker">تاريخ البكالوريا</span>
+        <h1>الصِّدِّيق <span class="gold">في التاريخ</span></h1>
+        <p class="tagline">افهم القصة من بدايتها.. التاريخ بيتحفظ لما يتربط ببعضه</p>
+        <p class="teacher">أ. حمزة صالح — مدرس التاريخ</p>
+        <nav class="hero-nav" aria-label="أقسام المنصة">
+          <a class="primary" href="#grades">اختار صفك وابدأ</a>
+          <a class="ghost" href="https://www.youtube.com/channel/UCcH4kQdZJrIWJ2GOe49z3Ww">شاهد درس مجاني</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Marquee -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" id="marquee-track">
+        <span>شرح بالفيديو <i>✦</i></span>
+        <span>امتحان إلكتروني بعد كل درس <i>✦</i></span>
+        <span>متابعة مستمرة مع ولي الأمر <i>✦</i></span>
+        <span>دروس مجانية على يوتيوب <i>✦</i></span>
+        <span>حصص خاصة للمشتركين <i>✦</i></span>
+        <span>تانية بكالوريا <i>✦</i></span>
+      </div>
+    </div>
+
+    <main class="wrap">
+      <!-- ===================== Grades ===================== -->
+      <section id="grades">
+        <div class="sec-head">
+          <div class="rule"></div>
+          <h2>اختار صفك الدراسي</h2>
+        </div>
+
+        <div class="grid3">
+          <article class="grade-card">
+            <div class="g-ic">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.9 5.7 3.9 9S14.5 18.4 12 21c-2.5-2.6-3.9-5.7-3.9-9S9.5 5.6 12 3Z"/></svg>
+            </div>
+            <div>
+              <span class="badge soon">قريباً</span>
+              <h3>أولى إعدادي — دراسات اجتماعية</h3>
+            </div>
+            <ul class="chips">
+              <li>شرح بالفيديو</li>
+              <li>امتحان بعد كل درس</li>
+            </ul>
+            <a class="btn disabled" aria-disabled="true">بيتجهّز</a>
+          </article>
+
+          <article class="grade-card">
+            <div class="g-ic">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.6-9.3-9A5.4 5.4 0 0 1 12 6.5 5.4 5.4 0 0 1 21.3 12C19 16.4 12 21 12 21Z"/><circle cx="12" cy="11" r="2.6"/></svg>
+            </div>
+            <div>
+              <span class="badge soon">قريباً</span>
+              <h3>تانية إعدادي — دراسات اجتماعية</h3>
+            </div>
+            <ul class="chips">
+              <li>شرح بالفيديو</li>
+              <li>امتحان بعد كل درس</li>
+            </ul>
+            <a class="btn disabled" aria-disabled="true">بيتجهّز</a>
+          </article>
+
+          <article class="grade-card">
+            <div class="g-ic">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V10l7-6 7 6v11"/><path d="M9 21v-5h6v5"/></svg>
+            </div>
+            <div>
+              <span class="badge soon">قريباً</span>
+              <h3>تالتة إعدادي — دراسات اجتماعية</h3>
+            </div>
+            <ul class="chips">
+              <li>شرح بالفيديو</li>
+              <li>امتحان بعد كل درس</li>
+            </ul>
+            <a class="btn disabled" aria-disabled="true">بيتجهّز</a>
+          </article>
+
+          <article class="grade-card">
+            <div class="g-ic">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            </div>
+            <div>
+              <span class="badge soon">قريباً</span>
+              <h3>أولى ثانوي — تاريخ</h3>
+            </div>
+            <ul class="chips">
+              <li>شرح بالفيديو</li>
+              <li>امتحان بعد كل درس</li>
+            </ul>
+            <a class="btn disabled" aria-disabled="true">بيتجهّز</a>
+          </article>
+
+          <article class="grade-card">
+            <div class="g-ic">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a2 2 0 0 0-2-2H6.5A2.5 2.5 0 0 0 4 4.5Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>
+            </div>
+            <div>
+              <span class="badge live">المتاح دلوقتي</span>
+              <h3>تانية بكالوريا — تاريخ</h3>
+            </div>
+            <ul class="chips">
+              <li>شرح بالفيديو</li>
+              <li>امتحان بعد كل درس</li>
+              <li>الوحدة الأولى</li>
+            </ul>
+            <button type="button" class="btn green" data-open-reg data-grade="2 بكالوريا">ادخل على الصف</button>
+          </article>
+        </div>
+      </section>
+
+      <!-- ===================== Videos: free vs members ===================== -->
+      <section id="videos">
+        <div class="sec-head">
+          <div class="rule"></div>
+          <h2>شاهد قبل ما تشترك</h2>
+        </div>
+
+        <div class="grid2">
+          <article class="video-card">
+            <div class="stage yt" aria-hidden="true">
+              <div class="play">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5Z"/></svg>
+              </div>
+              <strong>قناة الصِّدِّيق في التاريخ</strong>
+            </div>
+            <div class="v-body">
+              <div>
+                <span class="badge free">مجاني — على يوتيوب</span>
+                <h3>دروس للجميع</h3>
+              </div>
+              <a class="btn green" href="https://www.youtube.com/channel/UCcH4kQdZJrIWJ2GOe49z3Ww">
+                افتح قناة اليوتيوب
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="video-card">
+            <div class="stage locked" aria-hidden="true">
+              <div class="lock-ic">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+              </div>
+              <strong>حصص حصرية للمشتركين</strong>
+            </div>
+            <div class="v-body">
+              <div>
+                <span class="badge members">للمشتركين فقط</span>
+                <h3>حصص المشتركين</h3>
+              </div>
+              <a class="btn line" href="#subscribe">إزاي أشترك؟</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ===================== Exams / Tasmie ===================== -->
+      <section id="tasmie">
+        <div class="sec-head">
+          <div class="rule"></div>
+          <h2>الامتحانات الإلكترونية</h2>
+        </div>
+
+        <div class="features">
+          <div class="feature">
+            <div class="f-ic">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <div>
+              <strong>متابعة مستمرة مع ولي الأمر</strong>
+              <span>درجات الامتحانات بتتسجل باسم كل طالب وبتوصل لولي الأمر</span>
+            </div>
+          </div>
+          <div class="feature">
+            <div class="f-ic">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M21 12a9 9 0 1 1-6.2-8.56"/></svg>
+            </div>
+            <div>
+              <strong>امتحان بعد كل درس</strong>
+              <span>تسميع أول بأول على كل وحدة</span>
+            </div>
+          </div>
+          <div class="feature">
+            <div class="f-ic">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg>
+            </div>
+            <div>
+              <strong>نتيجتك توصل للأستاذ</strong>
+              <span>اسمك ودرجتك بيتسجلوا على طول</span>
+            </div>
+          </div>
+        </div>
+
+        <article class="exam-card">
+          <span class="badge live">الامتحان الحالي</span>
+          <h3>امتحان المصدر — الوحدة الأولى</h3>
+          <div class="exam-meta">
+            <span>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+              الأربعاء 2 ديسمبر
+            </span>
+            <span>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              من 8 لـ 10 بالليل — القاهرة
+            </span>
+            <span>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v3M18.4 5.6l-2.1 2.1M21 12h-3M5.6 5.6l2.1 2.1M3 12h3"/><circle cx="12" cy="14" r="6"/></svg>
+              30 دقيقة من لحظة البدء
+            </span>
+          </div>
+
+          <div class="status-box" id="exam-status" aria-live="polite">
+            <div class="status-label" id="status-label">بنحسب حالة الامتحان…</div>
+            <div class="countdown" id="countdown" hidden>
+              <span id="cd-value">--:--:--</span>
+              <small id="cd-caption"></small>
+            </div>
+          </div>
+
+          <a class="btn gold" id="exam-link" href="https://hamzasaleh982.github.io/alsiddiq-history/">
+            ادخل الامتحان
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </a>
+        </article>
+      </section>
+
+      <!-- ===================== How to subscribe ===================== -->
+      <section id="how">
+        <div class="sec-head">
+          <div class="rule"></div>
+          <h2>تشترك إزاي؟</h2>
+        </div>
+
+        <div class="steps">
+          <div class="step">
+            <div class="num">١</div>
+            <h4>شاهد المجاني</h4>
+            <p>ابدأ بدروس يوتيوب للجميع</p>
+          </div>
+          <div class="step">
+            <div class="num">٢</div>
+            <h4>جرّب التسميع</h4>
+            <p>حل الامتحان الإلكتروني الحالي</p>
+          </div>
+          <div class="step">
+            <div class="num">٣</div>
+            <h4>كلّمنا على الفيسبوك</h4>
+            <p>لتفعيل اشتراك المشتركين</p>
+          </div>
+          <div class="step">
+            <div class="num">٤</div>
+            <h4>افتح حصص المشتركين</h4>
+            <p>هتلاقيها هنا في المنصة</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== Honour board ===================== -->
+      <section id="honor">
+        <div class="sec-head">
+          <div class="rule"></div>
+          <h2>لوحة الشرف</h2>
+        </div>
+        <div class="honor">
+          <div class="h-ic">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 0 1-10 0Z"/><path d="M7 6H4a1 1 0 0 0-1 1c0 2.2 1.8 4 4 4M17 6h3a1 1 0 0 1 1 1c0 2.2-1.8 4-4 4"/></svg>
+          </div>
+          <h3>أوائل المنصة</h3>
+          <p>النتائج لسه بتتجهّز — ممكن اسمك يكون هنا</p>
+        </div>
+      </section>
+
+      <!-- ===================== Subscribe ===================== -->
+      <div class="strip" id="subscribe">
+        <h3>جاهز تبقى من المشتركين؟</h3>
+        <a class="btn gold" href="https://www.facebook.com/profile.php?id=61578315181845">
+          صفحة الفيسبوك
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+        </a>
+      </div>
+    </main>
+
+    <!-- ===================== Registration form ===================== -->
+    <div class="modal-overlay" id="reg-overlay" hidden>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="reg-title">
+        <button type="button" class="modal-close" id="reg-close" aria-label="إغلاق الاستمارة">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+        <h3 id="reg-title">استمارة التسجيل</h3>
+        <p class="sub">املأ بياناتك وهيتسجل اسمك عند الأستاذ على طول.</p>
+
+        <form id="reg-form" novalidate>
+          <div class="form-alert error" id="reg-alert" role="alert" hidden></div>
+
+          <div class="field">
+            <label for="reg-name">اسم الطالب <span class="req" aria-hidden="true">*</span></label>
+            <input id="reg-name" name="name" type="text" autocomplete="name" placeholder="الاسم بالكامل" required />
+            <div class="err" id="err-name" hidden>اكتب اسم الطالب بالكامل</div>
+          </div>
+
+          <div class="field">
+            <label for="reg-gov">المحافظة <span class="req" aria-hidden="true">*</span></label>
+            <select id="reg-gov" name="governorate" required>
+              <option value="">اختار المحافظة…</option>
+              <option>القاهرة</option>
+              <option>الجيزة</option>
+              <option>الإسكندرية</option>
+              <option>البحيرة</option>
+              <option>الدقهلية</option>
+              <option>الشرقية</option>
+              <option>الغربية</option>
+              <option>المنوفية</option>
+              <option>القليوبية</option>
+              <option>كفر الشيخ</option>
+              <option>دمياط</option>
+              <option>بورسعيد</option>
+              <option>الإسماعيلية</option>
+              <option>السويس</option>
+              <option>الفيوم</option>
+              <option>بني سويف</option>
+              <option>المنيا</option>
+              <option>أسيوط</option>
+              <option>سوهاج</option>
+              <option>قنا</option>
+              <option>الأقصر</option>
+              <option>أسوان</option>
+              <option>البحر الأحمر</option>
+              <option>مطروح</option>
+              <option>شمال سيناء</option>
+              <option>جنوب سيناء</option>
+              <option>الوادي الجديد</option>
+            </select>
+            <div class="err" id="err-gov" hidden>اختار المحافظة</div>
+          </div>
+
+          <div class="field">
+            <label for="reg-phone">رقم هاتف الطالب <span class="req" aria-hidden="true">*</span></label>
+            <input id="reg-phone" class="phone-input" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="01xxxxxxxxx" required />
+            <div class="hint">رقم موبايل مصري من 11 رقم بيبدأ بـ 01</div>
+            <div class="err" id="err-phone" hidden>اكتب رقم موبايل صحيح من 11 رقم بيبدأ بـ 01</div>
+          </div>
+
+          <div class="field">
+            <label for="reg-parent1">رقم ولي الأمر الأول <span class="req" aria-hidden="true">*</span></label>
+            <input id="reg-parent1" class="phone-input" name="parent1" type="tel" inputmode="numeric" placeholder="01xxxxxxxxx" required />
+            <div class="hint">الرقم ده هيوصله تأكيد التسجيل ودرجات الامتحانات</div>
+            <div class="err" id="err-parent1" hidden>اكتب رقم موبايل صحيح من 11 رقم بيبدأ بـ 01</div>
+          </div>
+
+          <div class="field">
+            <label for="reg-parent2">رقم ولي الأمر الثاني <span class="req" aria-hidden="true">*</span></label>
+            <input id="reg-parent2" class="phone-input" name="parent2" type="tel" inputmode="numeric" placeholder="01xxxxxxxxx" required />
+            <div class="err" id="err-parent2" hidden>اكتب رقم موبايل صحيح من 11 رقم بيبدأ بـ 01</div>
+          </div>
+
+          <div class="field">
+            <label for="reg-grade">السنة الدراسية</label>
+            <input id="reg-grade" name="grade" type="text" value="2 بكالوريا" readonly tabindex="-1" />
+          </div>
+
+          <div class="field">
+            <label for="reg-payment">طريقة الدفع</label>
+            <input id="reg-payment" name="payment" type="text" value="فودافون كاش" readonly tabindex="-1" />
+          </div>
+
+          <button type="submit" class="btn green submit-btn" id="reg-submit">سجّل بياناتك</button>
+        </form>
+
+        <div class="reg-success" id="reg-success" hidden>
+          <div class="ok-ic">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+          </div>
+          <h4>اتسجلت بنجاح يا <span id="reg-success-name"></span></h4>
+          <p>بياناتك وصلت للأستاذ، وهيوصل لولي الأمر تأكيد إنك سجلت معانا.</p>
+          <button type="button" class="btn gold" id="reg-done">تمام</button>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <div class="wrap">
+        <div class="links">
+          <a href="https://www.youtube.com/channel/UCcH4kQdZJrIWJ2GOe49z3Ww">قناة اليوتيوب</a>
+          <a href="https://www.facebook.com/profile.php?id=61578315181845">صفحة الفيسبوك</a>
+          <a href="https://hamzasaleh982.github.io/alsiddiq-history/">امتحان المصدر — الوحدة الأولى</a>
+        </div>
+        <div>الصِّدِّيق في التاريخ — أ. حمزة صالح · تاريخ البكالوريا</div>
+      </div>
+    </footer>
+
+    <script>
+      // Duplicate marquee content once so the slide loop is seamless (RTL: track moves +50%).
+      (function () {
+        var track = document.getElementById("marquee-track");
+        track.innerHTML += track.innerHTML;
+      })();
+
+      // ----- External links (YouTube, Facebook, exam) -----
+      // The page runs inside an embedded webview where plain target="_blank"
+      // taps get swallowed. Open outbound links with fallbacks instead:
+      // new window -> break out to the top page -> navigate this view.
+      // In-page anchors (#grades, #tasmie, ...) are left untouched.
+      (function () {
+        document.addEventListener("click", function (e) {
+          var node = e.target;
+          while (node && node.tagName !== "A") node = node.parentNode;
+          if (!node) return;
+          var href = node.getAttribute("href") || "";
+          if (href.charAt(0) !== "h") return; // anchors and relative links pass through
+          e.preventDefault();
+          var w = null;
+          try { w = window.open(href, "_blank"); } catch (err) { w = null; }
+          if (w) return;
+          try { window.top.location.href = href; return; } catch (err) { /* sandboxed */ }
+          window.location.href = href;
+        });
+      })();
+
+      // ----- Exam status / countdown -----
+      // Exam window: Wed 2 Dec 2026, 20:00–22:00 Africa/Cairo (UTC+2) = 18:00–20:00 UTC.
+      (function () {
+        var START = Date.UTC(2026, 11, 2, 18, 0, 0);
+        var END = Date.UTC(2026, 11, 2, 20, 0, 0);
+        var label = document.getElementById("status-label");
+        var cd = document.getElementById("countdown");
+        var cdValue = document.getElementById("cd-value");
+        var cdCaption = document.getElementById("cd-caption");
+
+        function pad(n) { return (n < 10 ? "0" : "") + n; }
+        function fmt(ms) {
+          var s = Math.max(0, Math.floor(ms / 1000));
+          var h = Math.floor(s / 3600);
+          var m = Math.floor((s % 3600) / 60);
+          var sec = s % 60;
+          return pad(h) + ":" + pad(m) + ":" + pad(sec);
+        }
+        function tick() {
+          var now = Date.now();
+          label.className = "status-label";
+          if (now < START) {
+            label.textContent = "الامتحان لم يبدأ بعد — بيفتح النهارده الساعة 8 بالليل";
+            cd.hidden = false;
+            cdValue.textContent = fmt(START - now);
+            cdCaption.textContent = "الوقت المتبقي على فتح الامتحان (ساعة : دقيقة : ثانية)";
+          } else if (now < END) {
+            label.textContent = "الامتحان شغال دلوقتي — ادخل واكتب اسمك وابدأ";
+            label.classList.add("live");
+            cd.hidden = false;
+            cdValue.textContent = fmt(END - now);
+            cdCaption.textContent = "الوقت المتبقي قبل ما الامتحان يقفل الساعة 10 (ساعة : دقيقة : ثانية)";
+          } else {
+            label.textContent = "انتهى وقت الامتحان — الدرجات اتسجلت عند الأستاذ";
+            label.classList.add("ended");
+            cd.hidden = true;
+          }
+        }
+        tick();
+        setInterval(tick, 1000);
+      })();
+
+      // ----- Registration form -----
+      // Submissions go to the registrations sheet (one tab per grade) through
+      // the Apps Script endpoint; the teacher's dashboard reads the same sheet.
+      (function () {
+        var ENDPOINT = "https://script.google.com/macros/s/AKfycbwbqiHqhShz7h-MXIWE1oo-LorXSfJvCf9ZzqKAQs-HtD3D44ky_R59GKKggQZIvIkU/exec";
+        var overlay = document.getElementById("reg-overlay");
+        var form = document.getElementById("reg-form");
+        var successBox = document.getElementById("reg-success");
+        var alertBox = document.getElementById("reg-alert");
+        var submitBtn = document.getElementById("reg-submit");
+        var gradeInput = document.getElementById("reg-grade");
+        var lastFocus = null;
+
+        function openReg(grade) {
+          if (grade) gradeInput.value = grade;
+          form.hidden = false;
+          successBox.hidden = true;
+          alertBox.hidden = true;
+          lastFocus = document.activeElement;
+          overlay.hidden = false;
+          document.body.classList.add("modal-open");
+          document.getElementById("reg-name").focus();
+        }
+        function closeReg() {
+          overlay.hidden = true;
+          document.body.classList.remove("modal-open");
+          if (lastFocus && lastFocus.focus) lastFocus.focus();
+        }
+
+        var openers = document.querySelectorAll("[data-open-reg]");
+        for (var i = 0; i < openers.length; i++) {
+          openers[i].addEventListener("click", function () {
+            openReg(this.getAttribute("data-grade"));
+          });
+        }
+        document.getElementById("reg-close").addEventListener("click", closeReg);
+        document.getElementById("reg-done").addEventListener("click", closeReg);
+        overlay.addEventListener("click", function (e) { if (e.target === overlay) closeReg(); });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && !overlay.hidden) closeReg();
+        });
+
+        function digits(v) { return (v || "").replace(/[^0-9]/g, ""); }
+        function validPhone(v) { return /^01[0-9]{9}$/.test(digits(v)); }
+
+        function checkField(input, errId, ok) {
+          var err = document.getElementById(errId);
+          if (ok) { err.hidden = true; input.classList.remove("invalid"); return true; }
+          err.hidden = false; input.classList.add("invalid"); return false;
+        }
+
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var name = document.getElementById("reg-name");
+          var gov = document.getElementById("reg-gov");
+          var phone = document.getElementById("reg-phone");
+          var parent1 = document.getElementById("reg-parent1");
+          var parent2 = document.getElementById("reg-parent2");
+
+          var ok = true;
+          ok = checkField(name, "err-name", name.value.trim().length >= 3) && ok;
+          ok = checkField(gov, "err-gov", !!gov.value) && ok;
+          ok = checkField(phone, "err-phone", validPhone(phone.value)) && ok;
+          ok = checkField(parent1, "err-parent1", validPhone(parent1.value)) && ok;
+          ok = checkField(parent2, "err-parent2", validPhone(parent2.value)) && ok;
+          if (!ok) {
+            alertBox.textContent = "في بيانات ناقصة أو أرقام مش مظبوطة — راجع الخانات اللي تحتها تنبيه وكملها.";
+            alertBox.hidden = false;
+            return;
+          }
+          alertBox.hidden = true;
+          submitBtn.disabled = true;
+          submitBtn.textContent = "بيتسجل…";
+
+          // Phone numbers are written as text by the endpoint so the leading
+          // zero survives; keep them as plain digit strings here too.
+          var body = new URLSearchParams();
+          body.append("name", name.value.trim());
+          body.append("governorate", gov.value);
+          body.append("phone", digits(phone.value));
+          body.append("parent1", digits(parent1.value));
+          body.append("parent2", digits(parent2.value));
+          body.append("grade", gradeInput.value);
+          body.append("payment", document.getElementById("reg-payment").value);
+
+          fetch(ENDPOINT, { method: "POST", body: body })
+            .then(function (res) {
+              if (!res.ok) throw new Error("bad status");
+              document.getElementById("reg-success-name").textContent = name.value.trim().split(" ")[0];
+              form.hidden = true;
+              successBox.hidden = false;
+              form.reset();
+              gradeInput.value = "2 بكالوريا";
+              document.getElementById("reg-payment").value = "فودافون كاش";
+            })
+            .catch(function () {
+              alertBox.textContent = "التسجيل ماوصلش — اتأكد من اتصالك بالإنترنت وجرّب تاني.";
+              alertBox.hidden = false;
+            })
+            .then(function () {
+              submitBtn.disabled = false;
+              submitBtn.textContent = "سجّل بياناتك";
+            });
+        });
+      })();
+    </script>
+
+  </body>
+</html>

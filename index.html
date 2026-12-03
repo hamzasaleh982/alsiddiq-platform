@@ -443,6 +443,39 @@
       .reg-success p { margin: 0 0 20px; color: var(--ink-soft); }
       body.modal-open { overflow: hidden; }
 
+      /* ---------- Parent section ---------- */
+      .parent-card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 26px 24px 28px;
+        max-width: 640px;
+        margin: 0 auto;
+      }
+      .parent-card .parent-intro { margin: 0 0 18px; color: var(--ink-soft); }
+      .parent-form { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
+      .parent-form .field { flex: 1 1 220px; margin-bottom: 0; }
+      .parent-form .btn { flex: none; }
+      .parent-form .btn[disabled] { opacity: 0.65; cursor: wait; }
+      .parent-results { margin-top: 22px; border-top: 1px solid var(--line); padding-top: 18px; }
+      .parent-results h3 { margin: 0 0 14px; font-size: 1.35rem; line-height: 1.6; color: var(--green-deep); }
+      @media (prefers-color-scheme: dark) { .parent-results h3 { color: var(--gold); } }
+      .parent-results h3 span { color: var(--ink); }
+      .parent-results h4 { margin: 16px 0 6px; font-size: 1.05rem; }
+      .result-list { list-style: none; margin: 0; padding: 0; }
+      .result-list li {
+        padding: 9px 2px;
+        border-bottom: 1px solid var(--line);
+        display: flex; flex-wrap: wrap; gap: 4px 14px; justify-content: space-between;
+      }
+      .result-list li:last-child { border-bottom: none; }
+      .result-list .r-main { font-weight: 700; }
+      .result-list .r-sub { color: var(--ink-soft); font-size: 0.92rem; }
+      .parent-empty { margin: 0; color: var(--ink-soft); }
+      .parent-card .form-alert { margin: 16px 0 0; }
+      .lesson-status { margin: 0; color: var(--green); font-weight: 700; font-size: 0.95rem; }
+
       [hidden] { display: none !important; }
     </style>
   </head>
@@ -456,6 +489,7 @@
         <p class="teacher">أ. حمزة صالح — مدرس التاريخ</p>
         <nav class="hero-nav" aria-label="أقسام المنصة">
           <a class="primary" href="#grades">اختار صفك وابدأ</a>
+          <a class="ghost" href="#parent">ولي الأمر</a>
           <a class="ghost" href="https://www.youtube.com/channel/UCcH4kQdZJrIWJ2GOe49z3Ww">شاهد درس مجاني</a>
           <a class="ghost" href="https://www.instagram.com/alsiddiq_history/">تابعنا على إنستجرام</a>
         </nav>
@@ -561,6 +595,36 @@
         </div>
       </section>
 
+      <!-- ===================== Parent ===================== -->
+      <section id="parent">
+        <div class="sec-head">
+          <div class="rule"></div>
+          <h2>ولي الأمر</h2>
+        </div>
+
+        <div class="parent-card">
+          <p class="parent-intro">ادخل كود اشتراك ابنك عشان تشوف نتائج امتحاناته على المنصة والحصص اللي فتحها.</p>
+          <form id="parent-form" class="parent-form" novalidate>
+            <div class="field">
+              <label for="parent-code">كود اشتراك الطالب</label>
+              <input id="parent-code" class="phone-input" type="text" inputmode="text" autocomplete="off" placeholder="اكتب الكود هنا" />
+            </div>
+            <button type="submit" class="btn green" id="parent-submit">عرض النتائج</button>
+          </form>
+          <div class="form-alert error" id="parent-alert" role="alert" hidden></div>
+
+          <div class="parent-results" id="parent-results" hidden>
+            <h3>الطالب: <span id="parent-student-name"></span></h3>
+            <h4>نتائج الامتحانات</h4>
+            <ul class="result-list" id="parent-exams"></ul>
+            <p class="parent-empty" id="parent-exams-empty" hidden>لم يؤدِ أي امتحان بعد</p>
+            <h4>الحصص اللي فتحها على المنصة</h4>
+            <ul class="result-list" id="parent-lessons"></ul>
+            <p class="parent-empty" id="parent-lessons-empty" hidden>لم يفتح أي حصة بعد</p>
+          </div>
+        </div>
+      </section>
+
       <!-- ===================== Videos: free vs members ===================== -->
       <section id="videos">
         <div class="sec-head">
@@ -600,6 +664,8 @@
                 <span class="badge members">للمشتركين فقط</span>
                 <h3>حصص المشتركين</h3>
               </div>
+              <p class="lesson-status" id="members-lesson-status" hidden></p>
+              <button type="button" class="btn green" data-exclusive-lesson="حصص المشتركين" data-lesson-status="members-lesson-status">افتح الحصة بكود الاشتراك</button>
               <a class="btn line" href="#subscribe">إزاي أشترك؟</a>
             </div>
           </article>
@@ -842,6 +908,25 @@
       </div>
     </div>
 
+    <!-- ===================== Subscription-code gate (exclusive lessons) ===================== -->
+    <div class="modal-overlay" id="code-overlay" hidden>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="code-title">
+        <button type="button" class="modal-close" id="code-close" aria-label="إغلاق">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+        <h3 id="code-title">حصة للمشتركين</h3>
+        <p class="sub">الحصة دي للمشتركين بس — اكتب كود اشتراكك عشان تفتحها.</p>
+        <form id="code-form" novalidate>
+          <div class="form-alert error" id="code-alert" role="alert" hidden></div>
+          <div class="field">
+            <label for="code-input">كود الاشتراك</label>
+            <input id="code-input" class="phone-input" type="text" autocomplete="off" placeholder="اكتب الكود هنا" />
+          </div>
+          <button type="submit" class="btn green submit-btn" id="code-submit">افتح الحصة</button>
+        </form>
+      </div>
+    </div>
+
     <footer>
       <div class="wrap">
         <div class="links">
@@ -994,6 +1079,225 @@
             .then(function () {
               submitBtn.disabled = false;
               submitBtn.textContent = "سجّل بياناتك";
+            });
+        });
+      })();
+
+      // ----- Parent lookup + exclusive-lesson code gate -----
+      // Both use the subscriber-codes endpoint with action=parent, which only
+      // READS the code. The plain verify call (?code=...&grade=...) is never
+      // used here because it marks the code as used.
+      (function () {
+        var CODES_ENDPOINT = "https://script.google.com/macros/s/AKfycbylWQmWbL5_8NA8aFBtS598pkvThg8grDLd27lH_6jfF0d_3CIJY9fvLicrtmoww4Z68g/exec";
+        var sessionCode = null; // verified once per session, kept in memory only
+
+        function fetchParent(code) {
+          return fetch(CODES_ENDPOINT + "?action=parent&code=" + encodeURIComponent(code))
+            .then(function (res) {
+              if (!res.ok) throw new Error("bad status");
+              return res.json();
+            });
+        }
+        function pick(obj, keys) {
+          for (var i = 0; i < keys.length; i++) {
+            var v = obj ? obj[keys[i]] : null;
+            if (v !== undefined && v !== null && v !== "") return v;
+          }
+          return "";
+        }
+        function fmtDate(v) {
+          if (!v) return "";
+          var d = new Date(v);
+          if (!isNaN(d.getTime())) {
+            return d.toLocaleDateString("ar-EG", { year: "numeric", month: "long", day: "numeric" });
+          }
+          return String(v);
+        }
+
+        /* ---------- Parent section ---------- */
+        var pForm = document.getElementById("parent-form");
+        var pCode = document.getElementById("parent-code");
+        var pSubmit = document.getElementById("parent-submit");
+        var pAlert = document.getElementById("parent-alert");
+        var pResults = document.getElementById("parent-results");
+
+        function parentError(msg) {
+          pResults.hidden = true;
+          pAlert.textContent = msg;
+          pAlert.hidden = false;
+        }
+
+        pForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var code = pCode.value.trim();
+          if (!code) { parentError("الكود غير صحيح أو غير مسجل"); return; }
+          pAlert.hidden = true;
+          pResults.hidden = true;
+          pSubmit.disabled = true;
+          pSubmit.textContent = "بيتحمّل…";
+
+          fetchParent(code)
+            .then(function (data) {
+              if (!data || !data.ok) { parentError("الكود غير صحيح أو غير مسجل"); return; }
+              sessionCode = code;
+              document.getElementById("parent-student-name").textContent =
+                pick(data, ["name", "studentName", "student"]) || "—";
+
+              var exams = data.exams || data.results || data.examResults || [];
+              var examsList = document.getElementById("parent-exams");
+              var examsEmpty = document.getElementById("parent-exams-empty");
+              examsList.innerHTML = "";
+              if (exams.length) {
+                examsEmpty.hidden = true;
+                exams.forEach(function (ex) {
+                  var li = document.createElement("li");
+                  var main = document.createElement("span");
+                  main.className = "r-main";
+                  var score = pick(ex, ["score", "grade", "mark"]);
+                  var total = pick(ex, ["total", "max", "outOf"]);
+                  main.textContent = (score !== "" && total !== "")
+                    ? "الدرجة: " + score + " من " + total
+                    : (score !== "" ? "الدرجة: " + score : "امتحان");
+                  li.appendChild(main);
+                  var sub = document.createElement("span");
+                  sub.className = "r-sub";
+                  var parts = [];
+                  var correct = pick(ex, ["correct", "correctAnswers", "right"]);
+                  if (correct !== "") parts.push("الإجابات الصحيحة: " + correct);
+                  var date = fmtDate(pick(ex, ["date", "time", "timestamp"]));
+                  if (date) parts.push(date);
+                  sub.textContent = parts.join(" · ");
+                  li.appendChild(sub);
+                  examsList.appendChild(li);
+                });
+              } else {
+                examsEmpty.hidden = false;
+              }
+
+              var lessons = data.lessons || data.openedLessons || data.views || [];
+              var lessonsList = document.getElementById("parent-lessons");
+              var lessonsEmpty = document.getElementById("parent-lessons-empty");
+              lessonsList.innerHTML = "";
+              if (lessons.length) {
+                lessonsEmpty.hidden = true;
+                lessons.forEach(function (ls) {
+                  var li = document.createElement("li");
+                  var main = document.createElement("span");
+                  main.className = "r-main";
+                  var lname = typeof ls === "string" ? ls : pick(ls, ["lesson", "title", "name"]);
+                  main.textContent = lname || "حصة";
+                  li.appendChild(main);
+                  var sub = document.createElement("span");
+                  sub.className = "r-sub";
+                  var ldate = typeof ls === "string" ? "" : fmtDate(pick(ls, ["date", "time", "openedAt", "opened"]));
+                  sub.textContent = ldate ? "فتح الدرس بتاريخ " + ldate : "";
+                  li.appendChild(sub);
+                  lessonsList.appendChild(li);
+                });
+              } else {
+                lessonsEmpty.hidden = false;
+              }
+
+              pAlert.hidden = true;
+              pResults.hidden = false;
+            })
+            .catch(function () {
+              parentError("ماقدرناش نوصل للنتائج — اتأكد من اتصالك بالإنترنت وجرّب تاني.");
+            })
+            .then(function () {
+              pSubmit.disabled = false;
+              pSubmit.textContent = "عرض النتائج";
+            });
+        });
+
+        /* ---------- Exclusive lessons: code gate ---------- */
+        var overlay = document.getElementById("code-overlay");
+        var cForm = document.getElementById("code-form");
+        var cInput = document.getElementById("code-input");
+        var cAlert = document.getElementById("code-alert");
+        var cSubmit = document.getElementById("code-submit");
+        var pendingBtn = null;
+        var lastFocus = null;
+
+        function openGate(btn) {
+          pendingBtn = btn;
+          cAlert.hidden = true;
+          cInput.value = sessionCode || "";
+          lastFocus = document.activeElement;
+          overlay.hidden = false;
+          document.body.classList.add("modal-open");
+          cInput.focus();
+        }
+        function closeGate() {
+          overlay.hidden = true;
+          document.body.classList.remove("modal-open");
+          pendingBtn = null;
+          if (lastFocus && lastFocus.focus) lastFocus.focus();
+        }
+        document.getElementById("code-close").addEventListener("click", closeGate);
+        overlay.addEventListener("click", function (e) { if (e.target === overlay) closeGate(); });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && !overlay.hidden) closeGate();
+        });
+
+        function openLesson(btn) {
+          var lesson = btn.getAttribute("data-exclusive-lesson");
+          // Record the open on the server (fire and forget; never blocks the lesson).
+          try {
+            fetch(CODES_ENDPOINT, {
+              method: "POST",
+              headers: { "Content-Type": "text/plain;charset=utf-8" },
+              body: JSON.stringify({ action: "lesson_open", code: sessionCode, lesson: lesson })
+            }).catch(function () { /* recording is best-effort */ });
+          } catch (err) { /* recording is best-effort */ }
+          var statusId = btn.getAttribute("data-lesson-status");
+          var status = statusId ? document.getElementById(statusId) : null;
+          if (status) {
+            status.textContent = "تم فتح الحصة — أهلاً بيك من المشتركين";
+            status.hidden = false;
+          }
+          btn.textContent = "الحصة مفتوحة";
+          btn.disabled = true;
+        }
+
+        var gated = document.querySelectorAll("[data-exclusive-lesson]");
+        for (var i = 0; i < gated.length; i++) {
+          gated[i].addEventListener("click", function () {
+            if (sessionCode) { openLesson(this); return; }
+            openGate(this);
+          });
+        }
+
+        cForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var code = cInput.value.trim();
+          if (!code) {
+            cAlert.textContent = "الكود غير صحيح أو غير مسجل";
+            cAlert.hidden = false;
+            return;
+          }
+          cAlert.hidden = true;
+          cSubmit.disabled = true;
+          cSubmit.textContent = "بيتحقق…";
+          fetchParent(code)
+            .then(function (data) {
+              if (!data || !data.ok) {
+                cAlert.textContent = "الكود غير صحيح أو غير مسجل";
+                cAlert.hidden = false;
+                return;
+              }
+              sessionCode = code;
+              var btn = pendingBtn;
+              closeGate();
+              if (btn) openLesson(btn);
+            })
+            .catch(function () {
+              cAlert.textContent = "ماقدرناش نتحقق من الكود — اتأكد من اتصالك بالإنترنت وجرّب تاني.";
+              cAlert.hidden = false;
+            })
+            .then(function () {
+              cSubmit.disabled = false;
+              cSubmit.textContent = "افتح الحصة";
             });
         });
       })();

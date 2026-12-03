@@ -836,6 +836,7 @@
           </div>
           <h4>اتسجلت بنجاح يا <span id="reg-success-name"></span></h4>
           <p>بياناتك وصلت للأستاذ، وهيوصل لولي الأمر تأكيد إنك سجلت معانا.</p>
+          <p id="reg-success-code" style="font-weight:700; color:var(--green-deep);"></p>
           <button type="button" class="btn gold" id="reg-done">تمام</button>
         </div>
       </div>
@@ -969,7 +970,17 @@
           fetch(ENDPOINT, { method: "POST", body: body })
             .then(function (res) {
               if (!res.ok) throw new Error("bad status");
+              return res.json().catch(function () { return {}; });
+            })
+            .then(function (data) {
               document.getElementById("reg-success-name").textContent = name.value.trim().split(" ")[0];
+              var code = data && data.code ? String(data.code).trim() : "";
+              var codeEl = document.getElementById("reg-success-code");
+              if (code) {
+                codeEl.textContent = "كود اشتراكك: " + code + " — احتفظ بيه، هتحتاجه لدخول الامتحانات";
+              } else {
+                codeEl.textContent = "تم تسجيلك، وهنبعت لك كود الاشتراك على واتساب";
+              }
               form.hidden = true;
               successBox.hidden = false;
               form.reset();

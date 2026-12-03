@@ -704,6 +704,75 @@
       }
       .btn.wa-outline:hover { background: rgba(244, 236, 216, 0.08); }
 
+      /* ---------- Copyable codes / numbers ---------- */
+      .copyable { -webkit-user-select: text; user-select: text; }
+      #reg-success-code { color: var(--green-deep); font-weight: 700; }
+      @media (prefers-color-scheme: dark) { #reg-success-code { color: var(--gold-soft); } }
+      .copy-btn {
+        font: inherit; font-size: 0.85rem; font-weight: 700;
+        border: 1.5px solid var(--gold); color: #96700f;
+        background: transparent; border-radius: 999px;
+        padding: 2px 14px; cursor: pointer; min-height: 2.2rem;
+      }
+      @media (prefers-color-scheme: dark) { .copy-btn { color: var(--gold); } }
+      .copy-btn:active { transform: scale(0.96); }
+
+      /* ---------- Registration success: payment + WhatsApp ---------- */
+      .pay-block {
+        background: var(--surface-2); border: 1px solid var(--line);
+        border-radius: 12px; padding: 14px 16px; margin-bottom: 16px;
+      }
+      .pay-block .pay-label { margin: 0 0 4px; font-weight: 700; color: var(--ink); }
+      .pay-number-row { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; }
+      .pay-number {
+        font-size: 1.7rem; font-weight: 700; letter-spacing: 1px;
+        color: var(--green-deep); font-variant-numeric: tabular-nums;
+      }
+      @media (prefers-color-scheme: dark) { .pay-number { color: var(--gold); } }
+      .btn.wa-green { background: #1faa55; color: #fff; width: 100%; margin-bottom: 12px; }
+      .reg-note { color: var(--ink-soft); font-size: 0.95rem; }
+      .reg-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+      .reg-code-row {
+        display: flex; align-items: center; justify-content: center;
+        gap: 10px; flex-wrap: wrap; margin-bottom: 16px;
+      }
+      .reg-code-row p { margin: 0; }
+
+      /* ---------- Code chip (members card) ---------- */
+      .code-chip {
+        display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap;
+        background: var(--surface-2); border: 1.5px dashed var(--gold);
+        border-radius: 999px; padding: 4px 8px 4px 14px; font-weight: 700;
+      }
+      .code-chip .copyable { font-variant-numeric: tabular-nums; }
+
+      /* ---------- My lessons ---------- */
+      .lessons-intro { text-align: center; color: var(--ink-soft); margin: -6px auto 20px; max-width: 560px; }
+      .unit-block { margin-bottom: 22px; }
+      .unit-block h3 { margin: 0 0 10px; font-size: 1.25rem; line-height: 1.6; color: var(--green-deep); }
+      @media (prefers-color-scheme: dark) { .unit-block h3 { color: var(--gold); } }
+      .lesson-list { display: grid; gap: 8px; }
+      .lesson-btn {
+        width: 100%; text-align: start; font: inherit; font-weight: 600;
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: 10px; padding: 12px 16px; cursor: pointer; color: var(--ink);
+        display: flex; gap: 10px; align-items: baseline;
+      }
+      .lesson-btn .l-num { color: var(--gold); font-weight: 700; font-variant-numeric: tabular-nums; flex: none; }
+      .lesson-btn.active { border-color: var(--gold); background: var(--surface-2); }
+      .lesson-panel {
+        margin-top: 6px; background: var(--surface);
+        border: 1px solid var(--line); border-radius: var(--radius);
+        box-shadow: var(--shadow); padding: 22px;
+      }
+      .lesson-panel h3 { margin: 0 0 14px; font-size: 1.3rem; line-height: 1.6; }
+      .lesson-slot {
+        border: 1px solid var(--line); border-radius: 10px;
+        padding: 16px 18px; background: var(--surface-2);
+      }
+      .lesson-slot h4 { margin: 0 0 6px; font-size: 1.15rem; }
+      .lesson-slot p { margin: 0; color: var(--ink-soft); }
+
       [hidden] { display: none !important; }
     </style>
   </head>
@@ -824,6 +893,29 @@
         </div>
       </section>
 
+      <!-- ===================== My lessons (registered students) ===================== -->
+      <section id="my-lessons" hidden>
+        <div class="sec-head">
+          <div class="rule"></div>
+          <h2>دروسك — 2 بكالوريا</h2>
+        </div>
+        <p class="lessons-intro">دي دروس صفك من الكتاب بالترتيب، دوس على الدرس عشان تشوف حصته وامتحانه.</p>
+        <div id="lessons-units"></div>
+        <div class="lesson-panel" id="lesson-panel" hidden>
+          <h3 id="lesson-panel-title"></h3>
+          <div class="grid2">
+            <div class="lesson-slot">
+              <h4>يوتيوب</h4>
+              <div id="lesson-slot-yt"></div>
+            </div>
+            <div class="lesson-slot">
+              <h4>المنصة</h4>
+              <div id="lesson-slot-platform"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- ===================== Parent ===================== -->
       <section id="parent">
         <div class="sec-head">
@@ -894,6 +986,10 @@
                 <h3>حصص المشتركين</h3>
               </div>
               <p class="lesson-status" id="members-lesson-status" hidden></p>
+              <div class="code-chip" id="members-code-chip" hidden>
+                <span>كودك: <span class="copyable" id="members-code-value" dir="ltr"></span></span>
+                <button type="button" class="copy-btn" id="members-code-copy">نسخ الكود</button>
+              </div>
               <button type="button" class="btn green" data-exclusive-lesson="حصص المشتركين" data-lesson-status="members-lesson-status">افتح الحصة بكود الاشتراك</button>
               <button type="button" class="btn line" data-open-reg data-grade="2 بكالوريا">إزاي أشترك؟</button>
             </div>
@@ -1048,7 +1144,7 @@
 
           <div class="field">
             <label for="reg-payment">طريقة الدفع</label>
-            <input id="reg-payment" name="payment" type="text" value="فودافون كاش" readonly tabindex="-1" />
+            <input id="reg-payment" name="payment" type="text" value="فودافون كاش — 01062718496" readonly tabindex="-1" />
           </div>
 
           <button type="submit" class="btn green submit-btn" id="reg-submit">سجّل بياناتك</button>
@@ -1060,8 +1156,23 @@
           </div>
           <h4>اتسجلت بنجاح يا <span id="reg-success-name"></span></h4>
           <p>بياناتك وصلت للأستاذ، وهيوصل لولي الأمر تأكيد إنك سجلت معانا.</p>
-          <p id="reg-success-code" style="font-weight:700; color:var(--green-deep);"></p>
-          <button type="button" class="btn gold" id="reg-done">تمام</button>
+          <div class="pay-block">
+            <p class="pay-label">حوّل الاشتراك على فودافون كاش:</p>
+            <div class="pay-number-row">
+              <span class="pay-number copyable" id="reg-pay-number" dir="ltr">01062718496</span>
+              <button type="button" class="copy-btn" data-copy-value="01062718496">نسخ الرقم</button>
+            </div>
+          </div>
+          <div class="reg-code-row" id="reg-code-row" hidden>
+            <p id="reg-success-code" class="copyable"></p>
+            <button type="button" class="copy-btn" id="reg-code-copy">نسخ الكود</button>
+          </div>
+          <a class="btn wa-green" id="reg-wa-btn" href="https://wa.me/201509089110" target="_blank" rel="noopener">ابعت اسكرين التحويل على واتساب</a>
+          <p class="reg-note">بعد ما نتأكد من التحويل هنبعت لك كود الاشتراك على واتساب</p>
+          <div class="reg-actions">
+            <button type="button" class="btn gold" id="reg-done">تمام</button>
+            <button type="button" class="btn green" id="reg-show-lessons">شوف دروس صفك</button>
+          </div>
         </div>
       </div>
     </div>
@@ -1175,7 +1286,7 @@
               <p class="acc-desc">سجّل دلوقتي وابدأ أول حصة النهاردة.</p>
               <ul class="acc-points">
                 <li><span class="p-ic" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>استمارة واحدة</li>
-                <li><span class="p-ic" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>كودك بيوصلك فوراً</li>
+                <li><span class="p-ic" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>كودك بيوصلك على واتساب بعد تأكيد التحويل</li>
                 <li><span class="p-ic" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>من غير أي تعقيد</li>
               </ul>
             </div>
@@ -1221,8 +1332,8 @@
           var w = null;
           try { w = window.open(href, "_blank"); } catch (err) { w = null; }
           if (w) return;
-          try { window.top.location.href = href; return; } catch (err) { /* sandboxed */ }
-          window.location.href = href;
+          try { window.top.location.assign(href); return; } catch (err) { /* sandboxed */ }
+          window.location.assign(href);
         });
       })();
 
@@ -1263,6 +1374,15 @@
         }
         document.getElementById("reg-close").addEventListener("click", closeReg);
         document.getElementById("reg-done").addEventListener("click", closeReg);
+        document.getElementById("reg-show-lessons").addEventListener("click", function () {
+          closeReg();
+          if (window.__alsiddiqShowLessons) window.__alsiddiqShowLessons();
+          var sec = document.getElementById("my-lessons");
+          if (sec) {
+            sec.hidden = false;
+            sec.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        });
         overlay.addEventListener("click", function (e) { if (e.target === overlay) closeReg(); });
         document.addEventListener("keydown", function (e) {
           if (e.key === "Escape" && !overlay.hidden) closeReg();
@@ -1317,19 +1437,32 @@
               return res.json().catch(function () { return {}; });
             })
             .then(function (data) {
-              document.getElementById("reg-success-name").textContent = name.value.trim().split(" ")[0];
+              var fullName = name.value.trim();
+              document.getElementById("reg-success-name").textContent = fullName.split(" ")[0];
+              // No code is shown in the normal flow: the code is sent on
+              // WhatsApp after the transfer screenshot is verified. The code
+              // row is a fallback only, shown if the server returns a code.
               var code = data && data.code ? String(data.code).trim() : "";
               var codeEl = document.getElementById("reg-success-code");
+              var codeRow = document.getElementById("reg-code-row");
               if (code) {
                 codeEl.textContent = "كود اشتراكك: " + code + " — احتفظ بيه، هتحتاجه لدخول الامتحانات";
+                document.getElementById("reg-code-copy").setAttribute("data-copy-value", code);
+                codeRow.hidden = false;
               } else {
-                codeEl.textContent = "تم تسجيلك، وهنبعت لك كود الاشتراك على واتساب";
+                codeEl.textContent = "";
+                codeRow.hidden = true;
               }
+              var waText = "أنا " + fullName + "، سجلت في منصة الصِّدِّيق في التاريخ (" + gradeInput.value + ")، ودي اسكرين التحويل";
+              document.getElementById("reg-wa-btn").href =
+                "https://wa.me/201509089110?text=" + encodeURIComponent(waText);
+              try { localStorage.setItem("alsiddiq-registered-grade", gradeInput.value); } catch (err) { /* storage may be unavailable */ }
+              if (window.__alsiddiqShowLessons) window.__alsiddiqShowLessons();
               form.hidden = true;
               successBox.hidden = false;
               form.reset();
               gradeInput.value = "2 بكالوريا";
-              document.getElementById("reg-payment").value = "فودافون كاش";
+              document.getElementById("reg-payment").value = "فودافون كاش — 01062718496";
             })
             .catch(function () {
               alertBox.textContent = "التسجيل ماوصلش — اتأكد من اتصالك بالإنترنت وجرّب تاني.";
@@ -1552,6 +1685,12 @@
             status.textContent = "تم فتح الحصة — أهلاً بيك من المشتركين";
             status.hidden = false;
           }
+          var chip = document.getElementById("members-code-chip");
+          if (chip && sessionCode) {
+            document.getElementById("members-code-value").textContent = sessionCode;
+            document.getElementById("members-code-copy").setAttribute("data-copy-value", sessionCode);
+            chip.hidden = false;
+          }
           btn.textContent = "الحصة مفتوحة";
           btn.disabled = true;
         }
@@ -1659,6 +1798,157 @@
     </script>
 
     <script>
+      // ----- My lessons (2 بكالوريا) -----
+      // Lesson titles are copied verbatim from the textbooks. Each lesson
+      // carries youtube/platform slots that stay null until real content is
+      // uploaded; while null the panel shows "قريباً" only, with no links
+      // and no code gate. When real platform content is added later it must
+      // be rendered behind the existing subscription-code gate
+      // (data-exclusive-lesson), never as a bare link.
+      (function () {
+        var UNITS = [
+          {
+            title: "الوحدة الأولى: مصر بين الماضي والحاضر",
+            lessons: [
+              { title: "بناء الدولة المصرية واستمرارها", youtube: null, platform: null },
+              { title: "الدولة المصرية القديمة ومقاومة الاحتلال", youtube: null, platform: null },
+              { title: "التحولات الكبرى في العصر الوسيط", youtube: null, platform: null },
+              { title: "التحولات الكبرى في العصر الحديث", youtube: null, platform: null }
+            ]
+          },
+          {
+            title: "الوحدة الثانية: تحولات القوة وبناء الوعي بمصر في العصر الحديث والمعاصر",
+            lessons: [
+              { title: "سياسات الاحتلال بمصر في العصر الحديث", youtube: null, platform: null },
+              { title: "صمود الشعب المصري ومقاومة الاحتلال", youtube: null, platform: null },
+              { title: "ثورة 23 يوليو والتحولات الكبرى في مصر", youtube: null, platform: null },
+              { title: "الهوية الوطنية في مواجهة الاستعمار الجديد", youtube: null, platform: null }
+            ]
+          },
+          {
+            title: "الوحدة الثالثة: مصر وقضايا التحرر الوطني في الوطن العربي وإفريقيا",
+            lessons: [
+              { title: "حركات التحرر الوطني ضد الاحتلال الفرنسي والإيطالي في العالم العربي", youtube: null, platform: null },
+              { title: "حركات التحرر الوطني ضد الاحتلال البريطاني والإسباني في العالم العربي", youtube: null, platform: null }
+            ]
+          }
+        ];
+
+        var section = document.getElementById("my-lessons");
+        var unitsHost = document.getElementById("lessons-units");
+        var panel = document.getElementById("lesson-panel");
+        var panelTitle = document.getElementById("lesson-panel-title");
+        var slotYt = document.getElementById("lesson-slot-yt");
+        var slotPlatform = document.getElementById("lesson-slot-platform");
+        if (!section || !unitsHost || !panel) return;
+
+        function renderPanel(lesson) {
+          panelTitle.textContent = lesson.title;
+          slotYt.innerHTML = "";
+          slotPlatform.innerHTML = "";
+          if (lesson.youtube) {
+            var a = document.createElement("a");
+            a.className = "btn green";
+            a.href = lesson.youtube;
+            a.textContent = "افتح حصة اليوتيوب";
+            slotYt.appendChild(a);
+          } else {
+            var p1 = document.createElement("p");
+            p1.textContent = "فيديو الدرس لسه ماترفعش — قريباً";
+            slotYt.appendChild(p1);
+          }
+          if (lesson.platform) {
+            var b = document.createElement("button");
+            b.type = "button";
+            b.className = "btn green";
+            b.textContent = "افتح محتوى المنصة";
+            b.setAttribute("data-exclusive-lesson", lesson.title);
+            slotPlatform.appendChild(b);
+          } else {
+            var p2 = document.createElement("p");
+            p2.textContent = "امتحان وحصص المنصة للدرس ده لسه ماترفعوش — قريباً، وللمشتركين فقط بكود الاشتراك";
+            slotPlatform.appendChild(p2);
+          }
+          panel.hidden = false;
+        }
+
+        UNITS.forEach(function (unit) {
+          var block = document.createElement("div");
+          block.className = "unit-block";
+          var h = document.createElement("h3");
+          h.textContent = unit.title;
+          block.appendChild(h);
+          var list = document.createElement("div");
+          list.className = "lesson-list";
+          unit.lessons.forEach(function (lesson, idx) {
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "lesson-btn";
+            var num = document.createElement("span");
+            num.className = "l-num";
+            num.textContent = (idx + 1) + ")";
+            var t = document.createElement("span");
+            t.textContent = lesson.title;
+            btn.appendChild(num);
+            btn.appendChild(t);
+            btn.addEventListener("click", function () {
+              var all = unitsHost.querySelectorAll(".lesson-btn");
+              for (var i = 0; i < all.length; i++) all[i].classList.remove("active");
+              btn.classList.add("active");
+              renderPanel(lesson);
+              panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            });
+            list.appendChild(btn);
+          });
+          block.appendChild(list);
+          unitsHost.appendChild(block);
+        });
+
+        function showLessons() { section.hidden = false; }
+        window.__alsiddiqShowLessons = showLessons;
+        try {
+          if (localStorage.getItem("alsiddiq-registered-grade") === "2 بكالوريا") showLessons();
+        } catch (err) { /* storage may be unavailable */ }
+      })();
+
+      // ----- Copy buttons (codes / numbers exempted from copy protection) -----
+      (function () {
+        function copyText(text, btn) {
+          function done() {
+            if (!btn) return;
+            var orig = btn.getAttribute("data-orig-text") || btn.textContent;
+            btn.setAttribute("data-orig-text", orig);
+            btn.textContent = "اتنسخ";
+            setTimeout(function () { btn.textContent = orig; }, 1600);
+          }
+          function fallback() {
+            var ta = document.createElement("textarea");
+            ta.value = text;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand("copy"); } catch (err) { /* ignore */ }
+            document.body.removeChild(ta);
+            done();
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done).catch(fallback);
+          } else {
+            fallback();
+          }
+        }
+        document.addEventListener("click", function (e) {
+          var btn = e.target;
+          while (btn && !(btn.classList && btn.classList.contains("copy-btn"))) btn = btn.parentNode;
+          if (!btn || btn === document) return;
+          var val = btn.getAttribute("data-copy-value");
+          if (val) copyText(val, btn);
+        });
+      })();
+    </script>
+
+    <script>
       // ----- Copy / leak protection -----
       // Blocks the right-click menu, text selection, copy/cut and the
       // print/save/view-source shortcuts across the platform. Exclusive
@@ -1678,9 +1968,16 @@
           }
           return false;
         }
+        function inCopyable(node) {
+          while (node && node !== document) {
+            if (node.classList && node.classList.contains("copyable")) return true;
+            node = node.parentNode;
+          }
+          return false;
+        }
         ["copy", "cut"].forEach(function (type) {
           document.addEventListener(type, function (e) {
-            if (!inField(e.target)) e.preventDefault();
+            if (!inField(e.target) && !inCopyable(e.target)) e.preventDefault();
           });
         });
 

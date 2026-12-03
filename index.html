@@ -103,6 +103,8 @@
         margin: 0 0 4px;
       }
       .hero .teacher { color: #cdbf9c; font-size: 0.98rem; margin: 0 0 26px; }
+      .hero-account { margin: -14px 0 22px; color: #e9d9ac; font-weight: 700; font-size: 1rem; }
+      .hero-account a { color: #e6c65c; text-decoration: underline; text-underline-offset: 4px; }
       .hero-nav { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
       .hero-nav a, .hero-nav button {
         display: inline-flex; align-items: center; gap: 8px;
@@ -502,6 +504,33 @@
       .parent-card .form-alert { margin: 16px 0 0; }
       .lesson-status { margin: 0; color: var(--green); font-weight: 700; font-size: 0.95rem; }
 
+      /* ---------- My account ---------- */
+      .account-subhead {
+        margin: 0 0 6px; font-family: "Amiri", serif;
+        font-size: 1.4rem; line-height: 1.6; color: var(--green-deep);
+      }
+      @media (prefers-color-scheme: dark) { .account-subhead { color: var(--gold); } }
+      .account-welcome {
+        font-family: "Amiri", serif; font-size: 1.5rem; line-height: 1.6;
+        margin: 0 0 14px; color: var(--green-deep);
+      }
+      @media (prefers-color-scheme: dark) { .account-welcome { color: var(--gold); } }
+      .account-data { border-top: 1px solid var(--line); margin-bottom: 20px; }
+      .data-row {
+        display: flex; flex-wrap: wrap; gap: 4px 14px;
+        align-items: center; justify-content: space-between;
+        padding: 9px 2px; border-bottom: 1px solid var(--line);
+      }
+      .data-row .d-label { color: var(--ink-soft); font-weight: 600; font-size: 0.95rem; }
+      .data-row .d-value { font-weight: 700; display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+      .account-code-box {
+        background: var(--surface-2); border: 1px solid var(--line);
+        border-radius: 12px; padding: 16px; margin-bottom: 6px;
+      }
+      .account-code-box p { margin: 0 0 10px; font-weight: 600; }
+      .account-code-box .form-alert { margin: 14px 0 0; }
+      .account-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; align-items: center; }
+
       /* ---------- Copy / leak protection ---------- */
       body { -webkit-user-select: none; user-select: none; }
       input, textarea, select { -webkit-user-select: text; user-select: text; }
@@ -784,6 +813,7 @@
         <h1>الصِّدِّيق <span class="gold">في التاريخ</span></h1>
         <p class="tagline">افهم القصة من بدايتها.. التاريخ بيتحفظ لما يتربط ببعضه</p>
         <p class="teacher">أ. حمزة صالح — مدرس التاريخ</p>
+        <p class="hero-account" id="hero-account" hidden>أهلاً يا <span id="hero-account-name"></span> — <a href="#my-account">حسابي</a></p>
         <nav class="hero-nav" aria-label="أقسام المنصة">
           <a class="primary" href="#grades">اختار صفك وابدأ</a>
           <button type="button" class="primary" id="open-tour">شوف المنصة من جوه</button>
@@ -807,6 +837,65 @@
     </div>
 
     <main class="wrap">
+      <!-- ===================== My account ===================== -->
+      <section id="my-account" hidden>
+        <div class="sec-head">
+          <div class="rule"></div>
+          <h2>حسابي</h2>
+        </div>
+
+        <div class="parent-card" id="account-recovery" hidden>
+          <h3 class="account-subhead">دخل كودك لاسترجاع حسابك</h3>
+          <p class="parent-intro">لو سجلت قبل كده، اكتب كود اشتراكك عشان يظهر حسابك بنتائجك وحصصك.</p>
+          <form id="recovery-form" class="parent-form" novalidate>
+            <div class="field">
+              <label for="recovery-code">كود الاشتراك</label>
+              <input id="recovery-code" class="phone-input" type="text" autocomplete="off" placeholder="اكتب الكود هنا" />
+            </div>
+            <button type="submit" class="btn green" id="recovery-submit">استرجاع حسابي</button>
+          </form>
+          <div class="form-alert error" id="recovery-alert" role="alert" hidden></div>
+        </div>
+
+        <div class="parent-card account-card" id="account-details" hidden>
+          <p class="account-welcome" id="account-welcome"></p>
+          <div class="account-data" id="account-data"></div>
+
+          <div class="account-code-box">
+            <div id="account-code-linked" hidden>
+              <p>كود اشتراكك</p>
+              <div class="code-chip">
+                <span class="copyable" id="account-code-value" dir="ltr"></span>
+                <button type="button" class="copy-btn" id="account-code-copy">نسخ الكود</button>
+              </div>
+            </div>
+            <div id="account-code-unlinked" hidden>
+              <p>الكود بيوصلك على واتساب بعد تأكيد التحويل</p>
+              <form id="link-code-form" class="parent-form" novalidate>
+                <div class="field">
+                  <label for="link-code-input">دخل كودك</label>
+                  <input id="link-code-input" class="phone-input" type="text" autocomplete="off" placeholder="اكتب الكود هنا" />
+                </div>
+                <button type="submit" class="btn green" id="link-code-submit">ربط الكود</button>
+              </form>
+            </div>
+            <div class="form-alert error" id="account-alert" role="alert" hidden></div>
+          </div>
+
+          <div class="account-actions">
+            <button type="button" class="btn green" id="account-show-lessons">شوف دروس صفك</button>
+            <span id="account-exam-slot"></span>
+            <button type="button" class="btn line" id="account-logout">تسجيل الخروج</button>
+          </div>
+
+          <div class="parent-results" id="account-results">
+            <h3>نتائج امتحاناتك</h3>
+            <ul class="result-list" id="account-exams"></ul>
+            <p class="parent-empty" id="account-exams-empty">النتائج بتظهر بعد أول امتحان</p>
+          </div>
+        </div>
+      </section>
+
       <!-- ===================== Grades ===================== -->
       <section id="grades">
         <div class="sec-head">
@@ -1457,6 +1546,18 @@
               document.getElementById("reg-wa-btn").href =
                 "https://wa.me/201509089110?text=" + encodeURIComponent(waText);
               try { localStorage.setItem("alsiddiq-registered-grade", gradeInput.value); } catch (err) { /* storage may be unavailable */ }
+              try {
+                localStorage.setItem("alsiddiq-student", JSON.stringify({
+                  name: fullName,
+                  grade: gradeInput.value,
+                  studentPhone: digits(phone.value),
+                  parent1: digits(parent1.value),
+                  parent2: digits(parent2.value),
+                  code: null,
+                  registeredAt: new Date().toISOString().slice(0, 10)
+                }));
+              } catch (err) { /* storage may be unavailable */ }
+              if (window.__alsiddiqRefreshAccount) window.__alsiddiqRefreshAccount();
               if (window.__alsiddiqShowLessons) window.__alsiddiqShowLessons();
               form.hidden = true;
               successBox.hidden = false;
@@ -1482,6 +1583,11 @@
       (function () {
         var CODES_ENDPOINT = "https://script.google.com/macros/s/AKfycbylWQmWbL5_8NA8aFBtS598pkvThg8grDLd27lH_6jfF0d_3CIJY9fvLicrtmoww4Z68g/exec";
         var sessionCode = null; // verified once per session, kept in memory only
+        window.__alsiddiqSetSessionCode = function (code) {
+          sessionCode = code;
+          window.__alsiddiqSessionCode = code;
+          if (window.__alsiddiqOnCode) window.__alsiddiqOnCode(code);
+        };
 
         function fetchParent(code) {
           return fetch(CODES_ENDPOINT + "?action=parent&code=" + encodeURIComponent(code))
@@ -1945,6 +2051,348 @@
           var val = btn.getAttribute("data-copy-value");
           if (val) copyText(val, btn);
         });
+      })();
+    </script>
+
+    <script>
+      // ----- My account (student profile) -----
+      // Shows the registered student his own data, linked subscription
+      // code, exam results and exam entry. Code checks here use ONLY the
+      // read-only action=parent call; the one-time verify call is never
+      // used in this section, so linking a code never consumes it.
+      (function () {
+        var CODES_ENDPOINT = "https://script.google.com/macros/s/AKfycbylWQmWbL5_8NA8aFBtS598pkvThg8grDLd27lH_6jfF0d_3CIJY9fvLicrtmoww4Z68g/exec";
+        var EXAM_URL = "https://hamzasaleh982.github.io/alsiddiq-history/";
+
+        var section = document.getElementById("my-account");
+        if (!section) return;
+        var recoveryBox = document.getElementById("account-recovery");
+        var detailsBox = document.getElementById("account-details");
+        var heroAccount = document.getElementById("hero-account");
+        var heroName = document.getElementById("hero-account-name");
+        var currentResults = null;
+
+        function loadStudent() {
+          try {
+            var raw = localStorage.getItem("alsiddiq-student");
+            if (!raw) return null;
+            var obj = JSON.parse(raw);
+            return obj && typeof obj === "object" ? obj : null;
+          } catch (err) { return null; }
+        }
+        function saveStudent(s) {
+          try { localStorage.setItem("alsiddiq-student", JSON.stringify(s)); } catch (err) { /* storage may be unavailable */ }
+        }
+        function loadGrade() {
+          try { return localStorage.getItem("alsiddiq-registered-grade") || ""; } catch (err) { return ""; }
+        }
+        function firstName(name) {
+          return (name || "").trim().split(/\s+/)[0] || "";
+        }
+        function pick(obj, keys) {
+          for (var i = 0; i < keys.length; i++) {
+            var v = obj ? obj[keys[i]] : null;
+            if (v !== undefined && v !== null && v !== "") return v;
+          }
+          return "";
+        }
+        function fmtDate(v) {
+          if (!v) return "";
+          var d = new Date(v);
+          if (!isNaN(d.getTime())) {
+            return d.toLocaleDateString("ar-EG", { year: "numeric", month: "long", day: "numeric" });
+          }
+          return String(v);
+        }
+        function fetchParent(code) {
+          return fetch(CODES_ENDPOINT + "?action=parent&code=" + encodeURIComponent(code))
+            .then(function (res) {
+              if (!res.ok) throw new Error("bad status");
+              return res.json();
+            });
+        }
+        function applySessionCode(code) {
+          if (window.__alsiddiqSetSessionCode) { window.__alsiddiqSetSessionCode(code); return; }
+          window.__alsiddiqSessionCode = code;
+          if (window.__alsiddiqOnCode) window.__alsiddiqOnCode(code);
+        }
+
+        function dataRow(label, value, isPhone) {
+          var row = document.createElement("div");
+          row.className = "data-row";
+          var lab = document.createElement("span");
+          lab.className = "d-label";
+          lab.textContent = label;
+          row.appendChild(lab);
+          var val = document.createElement("span");
+          val.className = "d-value";
+          if (value) {
+            var num = document.createElement("span");
+            num.textContent = value;
+            if (isPhone) {
+              num.className = "copyable";
+              num.setAttribute("dir", "ltr");
+            }
+            val.appendChild(num);
+            if (isPhone) {
+              var btn = document.createElement("button");
+              btn.type = "button";
+              btn.className = "copy-btn";
+              btn.textContent = "نسخ";
+              btn.setAttribute("data-copy-value", value);
+              val.appendChild(btn);
+            }
+          } else {
+            val.textContent = "—";
+          }
+          row.appendChild(val);
+          return row;
+        }
+
+        function renderResults() {
+          var list = document.getElementById("account-exams");
+          var empty = document.getElementById("account-exams-empty");
+          list.innerHTML = "";
+          var exams = currentResults || [];
+          if (!exams.length) { empty.hidden = false; return; }
+          empty.hidden = true;
+          exams.forEach(function (ex) {
+            var li = document.createElement("li");
+            var main = document.createElement("span");
+            main.className = "r-main";
+            var score = pick(ex, ["score", "grade", "mark"]);
+            var total = pick(ex, ["total", "max", "outOf"]);
+            main.textContent = (score !== "" && total !== "")
+              ? "الدرجة: " + score + " من " + total
+              : (score !== "" ? "الدرجة: " + score : "امتحان");
+            li.appendChild(main);
+            var sub = document.createElement("span");
+            sub.className = "r-sub";
+            var parts = [];
+            var correct = pick(ex, ["correct", "correctAnswers", "right"]);
+            if (correct !== "") parts.push("الإجابات الصحيحة: " + correct);
+            var date = fmtDate(pick(ex, ["date", "time", "timestamp"]));
+            if (date) parts.push(date);
+            sub.textContent = parts.join(" · ");
+            li.appendChild(sub);
+            var lessonItems = (ex && Array.isArray(ex.lessons)) ? ex.lessons : [];
+            if (lessonItems.length) {
+              var breakdown = document.createElement("div");
+              breakdown.className = "lesson-breakdown";
+              lessonItems.forEach(function (ls) {
+                if (!ls || typeof ls !== "object") return;
+                var lname = ls.lesson != null ? String(ls.lesson).trim() : "";
+                var lscore = ls.score;
+                var llevel = ls.level != null ? String(ls.level).trim() : "";
+                if (!lname && lscore === undefined && !llevel) return;
+                var row = document.createElement("div");
+                row.className = "lesson-row";
+                var nameEl = document.createElement("span");
+                nameEl.className = "l-name";
+                nameEl.textContent = lname || "درس";
+                row.appendChild(nameEl);
+                var meta = document.createElement("span");
+                meta.className = "l-meta";
+                if (lscore !== undefined && lscore !== null && lscore !== "") {
+                  var scoreEl = document.createElement("span");
+                  scoreEl.className = "l-score";
+                  scoreEl.textContent = lscore + " / 10";
+                  meta.appendChild(scoreEl);
+                }
+                if (llevel) {
+                  var badge = document.createElement("span");
+                  badge.className = "level-badge";
+                  badge.textContent = llevel;
+                  meta.appendChild(badge);
+                }
+                row.appendChild(meta);
+                breakdown.appendChild(row);
+              });
+              if (breakdown.childNodes.length) li.appendChild(breakdown);
+            }
+            list.appendChild(li);
+          });
+        }
+
+        function render() {
+          var student = loadStudent();
+          var grade = loadGrade();
+          if (student) {
+            section.hidden = false;
+            recoveryBox.hidden = true;
+            detailsBox.hidden = false;
+            var fname = firstName(student.name);
+            if (heroAccount) {
+              heroAccount.hidden = false;
+              heroName.textContent = fname;
+            }
+            document.getElementById("account-welcome").textContent = "أهلاً يا " + fname;
+            var dataHost = document.getElementById("account-data");
+            dataHost.innerHTML = "";
+            dataHost.appendChild(dataRow("الاسم", student.name || "", false));
+            dataHost.appendChild(dataRow("الصف", student.grade || grade || "", false));
+            dataHost.appendChild(dataRow("رقم الطالب", student.studentPhone || "", true));
+            dataHost.appendChild(dataRow("رقم ولي الأمر الأول", student.parent1 || "", true));
+            dataHost.appendChild(dataRow("رقم ولي الأمر الثاني", student.parent2 || "", true));
+
+            var linked = document.getElementById("account-code-linked");
+            var unlinked = document.getElementById("account-code-unlinked");
+            var examSlot = document.getElementById("account-exam-slot");
+            examSlot.innerHTML = "";
+            document.getElementById("account-alert").hidden = true;
+            if (student.code) {
+              linked.hidden = false;
+              unlinked.hidden = true;
+              document.getElementById("account-code-value").textContent = student.code;
+              document.getElementById("account-code-copy").setAttribute("data-copy-value", student.code);
+              var examBtn = document.createElement("a");
+              examBtn.className = "btn gold";
+              examBtn.href = EXAM_URL;
+              examBtn.target = "_blank";
+              examBtn.rel = "noopener";
+              examBtn.textContent = "ادخل الامتحان";
+              examSlot.appendChild(examBtn);
+            } else {
+              linked.hidden = true;
+              unlinked.hidden = false;
+            }
+            renderResults();
+            if (window.__alsiddiqShowLessons) window.__alsiddiqShowLessons();
+          } else if (grade) {
+            section.hidden = false;
+            recoveryBox.hidden = false;
+            detailsBox.hidden = true;
+            if (heroAccount) heroAccount.hidden = true;
+          } else {
+            section.hidden = true;
+            if (heroAccount) heroAccount.hidden = true;
+          }
+        }
+        window.__alsiddiqRefreshAccount = render;
+
+        function accountError(msg) {
+          var a = document.getElementById("account-alert");
+          a.textContent = msg;
+          a.hidden = false;
+        }
+
+        /* Link a code to the account (read-only check) */
+        var linkForm = document.getElementById("link-code-form");
+        linkForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var input = document.getElementById("link-code-input");
+          var btn = document.getElementById("link-code-submit");
+          var code = input.value.trim();
+          if (!code) { accountError("الكود غير صحيح أو غير مسجل"); return; }
+          document.getElementById("account-alert").hidden = true;
+          btn.disabled = true;
+          btn.textContent = "بيتحقق…";
+          fetchParent(code)
+            .then(function (data) {
+              if (!data || !data.ok) { accountError("الكود غير صحيح أو غير مسجل"); return; }
+              var student = loadStudent() || {
+                name: "", grade: loadGrade() || "2 بكالوريا",
+                studentPhone: "", parent1: "", parent2: "",
+                registeredAt: new Date().toISOString().slice(0, 10)
+              };
+              student.code = code;
+              if (data.name) student.name = data.name;
+              if (!student.grade) student.grade = loadGrade() || "2 بكالوريا";
+              saveStudent(student);
+              currentResults = data.results || data.exams || [];
+              applySessionCode(code);
+              render();
+            })
+            .catch(function () {
+              accountError("ماقدرناش نتحقق من الكود — اتأكد من اتصالك بالإنترنت وجرّب تاني.");
+            })
+            .then(function () {
+              btn.disabled = false;
+              btn.textContent = "ربط الكود";
+            });
+        });
+
+        /* Recover an account created before this section existed */
+        var recForm = document.getElementById("recovery-form");
+        recForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var input = document.getElementById("recovery-code");
+          var btn = document.getElementById("recovery-submit");
+          var alertBox = document.getElementById("recovery-alert");
+          var code = input.value.trim();
+          if (!code) {
+            alertBox.textContent = "الكود غير صحيح أو غير مسجل";
+            alertBox.hidden = false;
+            return;
+          }
+          alertBox.hidden = true;
+          btn.disabled = true;
+          btn.textContent = "بيتحقق…";
+          fetchParent(code)
+            .then(function (data) {
+              if (!data || !data.ok) {
+                alertBox.textContent = "الكود غير صحيح أو غير مسجل";
+                alertBox.hidden = false;
+                return;
+              }
+              var student = {
+                name: data.name || "",
+                grade: loadGrade() || "2 بكالوريا",
+                studentPhone: "",
+                parent1: "",
+                parent2: "",
+                code: code,
+                registeredAt: new Date().toISOString().slice(0, 10)
+              };
+              saveStudent(student);
+              currentResults = data.results || data.exams || [];
+              applySessionCode(code);
+              render();
+            })
+            .catch(function () {
+              alertBox.textContent = "ماقدرناش نتحقق من الكود — اتأكد من اتصالك بالإنترنت وجرّب تاني.";
+              alertBox.hidden = false;
+            })
+            .then(function () {
+              btn.disabled = false;
+              btn.textContent = "استرجاع حسابي";
+            });
+        });
+
+        document.getElementById("account-show-lessons").addEventListener("click", function () {
+          if (window.__alsiddiqShowLessons) window.__alsiddiqShowLessons();
+          var sec = document.getElementById("my-lessons");
+          if (sec) {
+            sec.hidden = false;
+            sec.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        });
+
+        document.getElementById("account-logout").addEventListener("click", function () {
+          try { localStorage.removeItem("alsiddiq-student"); } catch (err) { /* storage may be unavailable */ }
+          currentResults = null;
+          render();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+
+        /* On load: show the account, and refresh results for a linked code */
+        render();
+        var student = loadStudent();
+        if (student && student.code) {
+          applySessionCode(student.code);
+          fetchParent(student.code)
+            .then(function (data) {
+              if (!data || !data.ok) return;
+              var fresh = loadStudent();
+              if (fresh && data.name && data.name !== fresh.name) {
+                fresh.name = data.name;
+                saveStudent(fresh);
+              }
+              currentResults = data.results || data.exams || [];
+              render();
+            })
+            .catch(function () { /* keep showing the stored account */ });
+        }
       })();
     </script>
 

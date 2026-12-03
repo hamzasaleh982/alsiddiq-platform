@@ -445,6 +445,19 @@
       @media (prefers-color-scheme: dark) { .reg-success .ok-ic { color: #0d1411; } }
       .reg-success h4 { margin: 0 0 6px; font-family: "Amiri", serif; font-size: 1.45rem; line-height: 1.6; }
       .reg-success p { margin: 0 0 20px; color: var(--ink-soft); }
+      .reg-duplicate .dup-ic {
+        width: 64px; height: 64px; border-radius: 50%;
+        background: var(--gold-bright); color: #20301f;
+        display: flex; align-items: center; justify-content: center;
+        margin: 0 auto 14px;
+      }
+      .reg-duplicate .dup-msg { color: var(--ink); font-weight: 700; margin-bottom: 8px; }
+      .dup-recovery-link {
+        display: inline-flex; align-items: center; justify-content: center;
+        min-height: 2.75rem; padding: 6px 10px;
+        font-weight: 700; color: var(--green); text-decoration: underline;
+        text-underline-offset: 4px;
+      }
       body.modal-open { overflow: hidden; }
 
       /* ---------- Parent section ---------- */
@@ -1263,6 +1276,19 @@
             <button type="button" class="btn green" id="reg-show-lessons">شوف دروس صفك</button>
           </div>
         </div>
+
+        <div class="reg-success reg-duplicate" id="reg-duplicate" hidden>
+          <div class="dup-ic">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8v5"/><path d="M12 16.5v.5"/><path d="M10.3 3.9 2.6 17a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+          </div>
+          <p class="dup-msg" id="reg-duplicate-msg"></p>
+          <p>لو ده حسابك ونسيت كود الاشتراك، ابعت لنا على واتساب وهنبعت لك الكود</p>
+          <a class="btn wa-green" id="reg-duplicate-wa" href="https://wa.me/201509089110" target="_blank" rel="noopener">ابعت لنا على واتساب</a>
+          <p><a href="#" class="dup-recovery-link" id="reg-duplicate-recovery">عندك الكود؟ دخل كودك لاسترجاع حسابك</a></p>
+          <div class="reg-actions">
+            <button type="button" class="btn gold" id="reg-duplicate-done">تمام</button>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -1434,15 +1460,18 @@
         var overlay = document.getElementById("reg-overlay");
         var form = document.getElementById("reg-form");
         var successBox = document.getElementById("reg-success");
+        var duplicateBox = document.getElementById("reg-duplicate");
         var alertBox = document.getElementById("reg-alert");
         var submitBtn = document.getElementById("reg-submit");
         var gradeInput = document.getElementById("reg-grade");
+        var duplicateGrade = "";
         var lastFocus = null;
 
         function openReg(grade) {
           if (grade) gradeInput.value = grade;
           form.hidden = false;
           successBox.hidden = true;
+          duplicateBox.hidden = true;
           alertBox.hidden = true;
           lastFocus = document.activeElement;
           overlay.hidden = false;
@@ -1463,6 +1492,17 @@
         }
         document.getElementById("reg-close").addEventListener("click", closeReg);
         document.getElementById("reg-done").addEventListener("click", closeReg);
+        document.getElementById("reg-duplicate-done").addEventListener("click", closeReg);
+        document.getElementById("reg-duplicate-recovery").addEventListener("click", function (e) {
+          e.preventDefault();
+          closeReg();
+          try { localStorage.setItem("alsiddiq-registered-grade", duplicateGrade); } catch (err) { /* storage may be unavailable */ }
+          if (window.__alsiddiqRefreshAccount) window.__alsiddiqRefreshAccount();
+          var recovery = document.getElementById("account-recovery");
+          var accountSec = document.getElementById("my-account");
+          var target = (recovery && !recovery.hidden) ? recovery : accountSec;
+          if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
         document.getElementById("reg-show-lessons").addEventListener("click", function () {
           closeReg();
           if (window.__alsiddiqShowLessons) window.__alsiddiqShowLessons();
@@ -1521,10 +1561,33 @@
 
           fetch(ENDPOINT, { method: "POST", body: body })
             .then(function (res) {
-              if (!res.ok) throw new Error("bad status");
-              return res.json().catch(function () { return {}; });
+              return res.json().catch(function () { return {}; }).then(function (data) {
+                // A duplicate reply is a valid answer even if it arrives
+                // with a non-2xx status; only other failures are errors.
+                if (!res.ok && !(data && data.ok === false && data.reason === "duplicate")) {
+                  throw new Error("bad status");
+                }
+                return data;
+              });
             })
             .then(function (data) {
+              // The student's phone number is registered only once: when the
+              // endpoint reports a duplicate, show the recovery box instead
+              // of the success screen. Nothing is saved locally, the lessons
+              // section is not shown, and no new account is created.
+              if (data && data.ok === false && data.reason === "duplicate") {
+                var dupName = data.name ? String(data.name) : "";
+                duplicateGrade = data.grade ? String(data.grade) : gradeInput.value;
+                document.getElementById("reg-duplicate-msg").textContent =
+                  "الرقم ده مسجل فعلاً في " + duplicateGrade + " باسم " + dupName + ".";
+                var dupWaText = "أنا " + dupName + "، رقمي " + digits(phone.value) + " مسجل فعلاً ونسيت كود الاشتراك";
+                document.getElementById("reg-duplicate-wa").href =
+                  "https://wa.me/201509089110?text=" + encodeURIComponent(dupWaText);
+                form.hidden = true;
+                successBox.hidden = true;
+                duplicateBox.hidden = false;
+                return;
+              }
               var fullName = name.value.trim();
               document.getElementById("reg-success-name").textContent = fullName.split(" ")[0];
               // No code is shown in the normal flow: the code is sent on

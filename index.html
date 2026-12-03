@@ -1467,8 +1467,7 @@
           closeReg();
           if (window.__alsiddiqShowLessons) window.__alsiddiqShowLessons();
           var sec = document.getElementById("my-lessons");
-          if (sec) {
-            sec.hidden = false;
+          if (sec && !sec.hidden) {
             sec.scrollIntoView({ behavior: "smooth", block: "start" });
           }
         });
@@ -2010,11 +2009,26 @@
           unitsHost.appendChild(block);
         });
 
-        function showLessons() { section.hidden = false; }
+        // The lessons section is shown only to a student who actually
+        // registered: a saved alsiddiq-student object whose grade is
+        // 2 بكالوريا. The legacy alsiddiq-registered-grade key alone is
+        // never enough to reveal it.
+        function showLessons() {
+          var student = null;
+          try {
+            var raw = localStorage.getItem("alsiddiq-student");
+            if (raw) student = JSON.parse(raw);
+          } catch (err) { student = null; }
+          if (student && typeof student === "object" && student.grade === "2 بكالوريا") {
+            section.hidden = false;
+          } else {
+            section.hidden = true;
+          }
+        }
+        function hideLessons() { section.hidden = true; }
         window.__alsiddiqShowLessons = showLessons;
-        try {
-          if (localStorage.getItem("alsiddiq-registered-grade") === "2 بكالوريا") showLessons();
-        } catch (err) { /* storage may be unavailable */ }
+        window.__alsiddiqHideLessons = hideLessons;
+        showLessons();
       })();
 
       // ----- Copy buttons (codes / numbers exempted from copy protection) -----
@@ -2348,6 +2362,7 @@
               currentResults = data.results || data.exams || [];
               applySessionCode(code);
               render();
+              if (window.__alsiddiqShowLessons) window.__alsiddiqShowLessons();
             })
             .catch(function () {
               alertBox.textContent = "ماقدرناش نتحقق من الكود — اتأكد من اتصالك بالإنترنت وجرّب تاني.";
@@ -2362,14 +2377,16 @@
         document.getElementById("account-show-lessons").addEventListener("click", function () {
           if (window.__alsiddiqShowLessons) window.__alsiddiqShowLessons();
           var sec = document.getElementById("my-lessons");
-          if (sec) {
-            sec.hidden = false;
+          if (sec && !sec.hidden) {
             sec.scrollIntoView({ behavior: "smooth", block: "start" });
           }
         });
 
         document.getElementById("account-logout").addEventListener("click", function () {
           try { localStorage.removeItem("alsiddiq-student"); } catch (err) { /* storage may be unavailable */ }
+          if (window.__alsiddiqHideLessons) window.__alsiddiqHideLessons();
+          var lessonsSec = document.getElementById("my-lessons");
+          if (lessonsSec) lessonsSec.hidden = true;
           currentResults = null;
           render();
           window.scrollTo({ top: 0, behavior: "smooth" });

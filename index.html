@@ -503,23 +503,121 @@
 
       /* ---------- Tour modal ---------- */
       #tour-overlay { background: #0a1912; }
-      .tour-features { list-style: none; margin: 6px 0 22px; padding: 0; }
-      .tour-features li {
-        display: flex; gap: 14px; align-items: flex-start;
-        padding: 14px 0;
-        border-bottom: 1px solid var(--line);
+      .tour-modal { max-width: 560px; }
+      .tour-acc { margin: 2px 0 22px; border-top: 1px solid var(--line); }
+      .acc-item { border-bottom: 1px solid var(--line); }
+      .acc-head {
+        width: 100%;
+        background: none; border: none; cursor: pointer;
+        font: inherit; color: var(--ink); text-align: start;
+        display: flex; align-items: center; gap: 12px;
+        padding: 15px 2px;
+        min-height: 3.2rem;
       }
-      .tour-features li:last-child { border-bottom: none; }
-      .tour-features .t-ic {
+      .acc-head:active { transform: scale(0.99); }
+      .acc-num {
+        flex: none; min-width: 30px;
+        font-family: "Amiri", serif; font-weight: 700; font-size: 1.1rem;
+        color: var(--gold);
+        font-variant-numeric: tabular-nums;
+      }
+      .acc-title { flex: 1; font-weight: 700; font-size: 1.08rem; line-height: 1.6; }
+      .acc-chev {
+        flex: none; color: var(--gold);
+        display: flex; align-items: center; justify-content: center;
+        transition: transform 0.25s ease;
+      }
+      .acc-item.open .acc-chev { transform: rotate(180deg); }
+      .acc-panel { padding: 0 2px 18px; padding-inline-start: 44px; }
+      .acc-desc { margin: 0 0 12px; color: var(--ink-soft); font-size: 0.95rem; line-height: 1.8; }
+      .acc-points { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+      .acc-points li {
+        display: flex; align-items: center; gap: 9px;
+        font-weight: 700; font-size: 0.95rem; line-height: 1.6;
+        color: var(--gold);
+      }
+      @media (prefers-color-scheme: light) { .acc-points li { color: #96700f; } }
+      .acc-points .p-ic {
         flex: none;
-        width: 38px; height: 38px; border-radius: 50%;
-        background: var(--surface-2); border: 1px solid var(--line);
+        width: 22px; height: 22px; border-radius: 50%;
+        border: 1.5px solid var(--gold);
         color: var(--gold);
         display: flex; align-items: center; justify-content: center;
-        margin-top: 2px;
       }
-      .tour-features h4 { margin: 0 0 2px; font-size: 1.05rem; line-height: 1.6; font-family: "IBM Plex Sans Arabic", system-ui, sans-serif; }
-      .tour-features p { margin: 0; color: var(--ink-soft); font-size: 0.93rem; line-height: 1.7; }
+      /* Browser-frame preview of the parent dashboard */
+      .preview {
+        margin-top: 16px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        overflow: hidden;
+        background: var(--surface-2);
+        box-shadow: var(--shadow);
+      }
+      .preview-bar {
+        display: flex; align-items: center; gap: 10px;
+        padding: 8px 12px;
+        background: var(--surface);
+        border-bottom: 1px solid var(--line);
+      }
+      .preview-dots { display: flex; gap: 6px; flex: none; }
+      .preview-dots i { width: 11px; height: 11px; border-radius: 50%; display: block; }
+      .preview-dots .d1 { background: #e5484d; }
+      .preview-dots .d2 { background: #f0b429; }
+      .preview-dots .d3 { background: #2fae83; }
+      .preview-url {
+        flex: 1; min-width: 0;
+        direction: ltr; text-align: left;
+        font-size: 0.72rem; color: var(--ink-soft);
+        background: var(--surface-2);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 2px 10px;
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      }
+      .preview-body { padding: 14px; }
+      .preview-label { display: block; font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; }
+      .preview-code-row { display: flex; gap: 8px; }
+      .preview-input {
+        flex: 1; min-width: 0;
+        background: var(--surface);
+        border: 1.5px solid var(--line);
+        border-radius: 8px;
+        padding: 7px 12px;
+        color: var(--ink-soft); font-size: 0.9rem;
+      }
+      .preview-btn {
+        flex: none;
+        background: var(--green); color: #fdf6df;
+        border-radius: 8px;
+        padding: 7px 16px;
+        font-weight: 700; font-size: 0.9rem;
+        display: flex; align-items: center;
+      }
+      @media (prefers-color-scheme: dark) { .preview-btn { color: #0d1411; } }
+      .preview-example {
+        margin-top: 12px;
+        background: var(--surface);
+        border: 1.5px dashed var(--gold);
+        border-radius: 10px;
+        padding: 12px 14px;
+      }
+      .example-tag {
+        display: inline-block;
+        background: var(--gold-bright); color: #20301f;
+        font-size: 0.75rem; font-weight: 700;
+        border-radius: 999px; padding: 0 10px;
+        margin-bottom: 8px;
+      }
+      .preview-example ul { list-style: none; margin: 0; padding: 0; }
+      .preview-example li {
+        display: flex; flex-wrap: wrap; gap: 2px 12px; justify-content: space-between;
+        padding: 5px 0;
+        border-bottom: 1px solid var(--line);
+        font-size: 0.92rem;
+      }
+      .preview-example li:last-child { border-bottom: none; }
+      .preview-example .ex-k { color: var(--ink-soft); }
+      .preview-example .ex-v { font-weight: 700; }
       .tour-reg-btn { width: 100%; }
 
       /* ---------- Final CTA ---------- */
@@ -957,49 +1055,117 @@
 
     <!-- ===================== Tour modal: platform features ===================== -->
     <div class="modal-overlay" id="tour-overlay" hidden>
-      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="tour-title">
+      <div class="modal tour-modal" role="dialog" aria-modal="true" aria-labelledby="tour-title">
         <button type="button" class="modal-close" id="tour-close" aria-label="إغلاق">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
         </button>
         <h3 id="tour-title">شوف المنصة من جوه قبل ما تشترك</h3>
         <p class="sub">دي المميزات اللي هتلاقيها جوه المنصة لما تشترك.</p>
-        <ul class="tour-features">
-          <li>
-            <div class="t-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
-            <div>
-              <h4>حصص المشتركين</h4>
-              <p>شرح كامل لكل درس على المنصة، للمشتركين بس. والفيديوهات المجانية على يوتيوب للجميع.</p>
+
+        <div class="tour-acc">
+          <div class="acc-item open">
+            <button type="button" class="acc-head" aria-expanded="true">
+              <span class="acc-num" aria-hidden="true">01</span>
+              <span class="acc-title">لوحة متابعة ولي الأمر</span>
+              <span class="acc-chev" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+            </button>
+            <div class="acc-panel">
+              <p class="acc-desc">ولي الأمر يدخل كود ابنه ويشوف كل حاجة عنه أول بأول: درجات الامتحانات، والحصص اللي فتحها، من غير ما يسأله.</p>
+              <ul class="acc-points">
+                <li><span class="p-ic" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>درجات الامتحانات أول بأول</li>
+                <li><span class="p-ic" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>الحصص اللي فتحها ابنك</li>
+                <li><span class="p-ic" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>من غير ما تسأله</li>
+              </ul>
+
+              <div class="preview" aria-label="معاينة توضيحية للوحة متابعة ولي الأمر">
+                <div class="preview-bar" aria-hidden="true">
+                  <span class="preview-dots"><i class="d1"></i><i class="d2"></i><i class="d3"></i></span>
+                  <span class="preview-url">hamzasaleh982.github.io/alsiddiq-platform</span>
+                </div>
+                <div class="preview-body">
+                  <span class="preview-label">لوحة متابعة ولي الأمر — كود اشتراك الطالب</span>
+                  <div class="preview-code-row" aria-hidden="true">
+                    <span class="preview-input">اكتب الكود هنا</span>
+                    <span class="preview-btn">عرض النتائج</span>
+                  </div>
+                  <div class="preview-example">
+                    <span class="example-tag">مثال توضيحي</span>
+                    <ul>
+                      <li><span class="ex-k">اسم الطالب</span><span class="ex-v">طالب مثال</span></li>
+                      <li><span class="ex-k">درجة الامتحان</span><span class="ex-v">18 / 20</span></li>
+                      <li><span class="ex-k">الحصص المفتوحة</span><span class="ex-v">حصة واحدة</span></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
             </div>
-          </li>
-          <li>
-            <div class="t-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
-            <div>
-              <h4>امتحانات بتصحيح فوري</h4>
-              <p>امتحانات إلكترونية للمشتركين، درجتك بتظهر فوراً وبتتبعت للأستاذ.</p>
+          </div>
+
+          <div class="acc-item">
+            <button type="button" class="acc-head" aria-expanded="false">
+              <span class="acc-num" aria-hidden="true">02</span>
+              <span class="acc-title">حصص المشتركين</span>
+              <span class="acc-chev" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+            </button>
+            <div class="acc-panel" hidden>
+              <p class="acc-desc">شرح كامل لكل درس على المنصة، فيديوهات مسجلة للمشتركين بس — والفيديوهات المجانية على يوتيوب للجميع.</p>
+              <ul class="acc-points">
+                <li><span class="p-ic" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>شرح كامل لكل درس</li>
+                <li><span class="p-ic" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>حصص مسجلة للمشتركين بس</li>
+                <li><span class="p-ic" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>فيديوهات مجانية على يوتيوب</li>
+              </ul>
             </div>
-          </li>
-          <li>
-            <div class="t-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
-            <div>
-              <h4>ولي الأمر متابع معاك</h4>
-              <p>ولي أمرك يشوف درجاتك والحصص اللي فتحتها، أول بأول.</p>
+          </div>
+
+          <div class="acc-item">
+            <button type="button" class="acc-head" aria-expanded="false">
+              <span class="acc-num" aria-hidden="true">03</span>
+              <span class="acc-title">امتحانات بتصحيح فوري</span>
+              <span class="acc-chev" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+            </button>
+            <div class="acc-panel" hidden>
+              <p class="acc-desc">امتحانات إلكترونية للمشتركين، درجتك بتظهر فوراً وبتتبعت للأستاذ.</p>
+              <ul class="acc-points">
+                <li><span class="p-ic" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>تصحيح فوري</li>
+                <li><span class="p-ic" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>درجتك بتظهر فوراً</li>
+                <li><span class="p-ic" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>الدرجة بتتبعت للأستاذ</li>
+              </ul>
             </div>
-          </li>
-          <li>
-            <div class="t-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
-            <div>
-              <h4>كودك الخاص</h4>
-              <p>كود اشتراك خاص بيك لوحدك، بيفتح لك الحصص والامتحانات.</p>
+          </div>
+
+          <div class="acc-item">
+            <button type="button" class="acc-head" aria-expanded="false">
+              <span class="acc-num" aria-hidden="true">04</span>
+              <span class="acc-title">كودك الخاص</span>
+              <span class="acc-chev" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+            </button>
+            <div class="acc-panel" hidden>
+              <p class="acc-desc">كود اشتراك خاص بيك لوحدك، بيفتح لك الحصص والامتحانات — والامتحان مبيتفتحش من غير كود.</p>
+              <ul class="acc-points">
+                <li><span class="p-ic" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>كود خاص بيك لوحدك</li>
+                <li><span class="p-ic" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>بيفتح الحصص والامتحانات</li>
+                <li><span class="p-ic" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>الامتحان مبيتفتحش من غير كود</li>
+              </ul>
             </div>
-          </li>
-          <li>
-            <div class="t-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
-            <div>
-              <h4>اشترك في دقيقة</h4>
-              <p>استمارة واحدة وتستلم كودك فوراً، من غير أي تعقيد.</p>
+          </div>
+
+          <div class="acc-item">
+            <button type="button" class="acc-head" aria-expanded="false">
+              <span class="acc-num" aria-hidden="true">05</span>
+              <span class="acc-title">اشترك في دقيقة</span>
+              <span class="acc-chev" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+            </button>
+            <div class="acc-panel" hidden>
+              <p class="acc-desc">استمارة واحدة بالاسم والمحافظة وأرقام التليفون، وتستلم كودك فوراً.</p>
+              <ul class="acc-points">
+                <li><span class="p-ic" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>استمارة واحدة</li>
+                <li><span class="p-ic" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>كودك بيوصلك فوراً</li>
+                <li><span class="p-ic" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>من غير أي تعقيد</li>
+              </ul>
             </div>
-          </li>
-        </ul>
+          </div>
+        </div>
+
         <button type="button" class="btn gold tour-reg-btn" id="tour-reg-btn">سجّل دلوقتي</button>
       </div>
     </div>
@@ -1418,6 +1584,25 @@
             var opener = document.querySelector('[data-open-reg][data-grade="2 بكالوريا"]');
             if (opener) opener.click();
           });
+        }
+
+        // Accordion: one feature open at a time; the first starts open.
+        var items = overlay.querySelectorAll(".acc-item");
+        function setItem(item, open) {
+          var head = item.querySelector(".acc-head");
+          var panel = item.querySelector(".acc-panel");
+          item.classList.toggle("open", open);
+          head.setAttribute("aria-expanded", open ? "true" : "false");
+          panel.hidden = !open;
+        }
+        for (var i = 0; i < items.length; i++) {
+          (function (item) {
+            item.querySelector(".acc-head").addEventListener("click", function () {
+              var wasOpen = item.classList.contains("open");
+              for (var j = 0; j < items.length; j++) setItem(items[j], false);
+              if (!wasOpen) setItem(item, true);
+            });
+          })(items[i]);
         }
       })();
     </script>

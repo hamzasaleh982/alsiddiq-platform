@@ -104,17 +104,19 @@
       }
       .hero .teacher { color: #cdbf9c; font-size: 0.98rem; margin: 0 0 26px; }
       .hero-nav { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
-      .hero-nav a {
+      .hero-nav a, .hero-nav button {
         display: inline-flex; align-items: center; gap: 8px;
         text-decoration: none;
         border-radius: 999px;
         padding: 9px 24px;
         font-weight: 700;
         font-size: 1rem;
+        font-family: inherit;
       }
-      .hero-nav a:active { transform: scale(0.97); }
-      .hero-nav a.primary { background: var(--gold-bright); color: #20301f; }
-      .hero-nav a.ghost { border: 1px solid rgba(244, 236, 216, 0.5); color: #f4ecd8; }
+      .hero-nav button { border: none; cursor: pointer; }
+      .hero-nav a:active, .hero-nav button:active { transform: scale(0.97); }
+      .hero-nav a.primary, .hero-nav button.primary { background: var(--gold-bright); color: #20301f; }
+      .hero-nav a.ghost { border: 1px solid rgba(244, 236, 216, 0.5); color: #f4ecd8; background: transparent; }
 
       /* ---------- Marquee strip (El-Sultan pattern) ---------- */
       .marquee {
@@ -499,6 +501,78 @@
       .wm-host.content-hidden .stage, .wm-host.content-hidden .v-body { filter: blur(16px); }
       @media print { body { display: none !important; } }
 
+      /* ---------- Tour modal ---------- */
+      .tour-features { list-style: none; margin: 6px 0 22px; padding: 0; }
+      .tour-features li {
+        display: flex; gap: 14px; align-items: flex-start;
+        padding: 14px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .tour-features li:last-child { border-bottom: none; }
+      .tour-features .t-ic {
+        flex: none;
+        width: 38px; height: 38px; border-radius: 50%;
+        background: var(--surface-2); border: 1px solid var(--line);
+        color: var(--gold);
+        display: flex; align-items: center; justify-content: center;
+        margin-top: 2px;
+      }
+      .tour-features h4 { margin: 0 0 2px; font-size: 1.05rem; line-height: 1.6; font-family: "IBM Plex Sans Arabic", system-ui, sans-serif; }
+      .tour-features p { margin: 0; color: var(--ink-soft); font-size: 0.93rem; line-height: 1.7; }
+      .tour-reg-btn { width: 100%; }
+
+      /* ---------- Final CTA ---------- */
+      .final-cta-card {
+        background:
+          radial-gradient(ellipse 60% 90% at 85% -10%, rgba(201, 162, 39, 0.22), transparent 60%),
+          linear-gradient(160deg, var(--green-deep), #0b5a41 78%);
+        color: #f4ecd8;
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 36px 28px 32px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+      .final-cta-card::before {
+        content: "";
+        position: absolute; inset: 0;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23c9a227' stroke-opacity='0.12'%3E%3Cpath d='M36 6 L44 28 L66 36 L44 44 L36 66 L28 44 L6 36 L28 28 Z'/%3E%3Ccircle cx='36' cy='36' r='7'/%3E%3C/g%3E%3C/svg%3E");
+        background-size: 72px 72px;
+        pointer-events: none;
+      }
+      .final-cta-card > * { position: relative; }
+      .final-cta-kicker {
+        margin: 0 0 8px;
+        color: #e6c65c;
+        font-weight: 700;
+        font-size: 0.95rem;
+      }
+      .final-cta-card h2 {
+        margin: 0 0 10px;
+        font-size: clamp(1.8rem, 5vw, 2.5rem);
+        line-height: 1.5;
+        color: #f4ecd8;
+      }
+      .final-cta-card h2 .gold { color: #e6c65c; }
+      .final-cta-text {
+        margin: 0 auto 22px;
+        max-width: 560px;
+        color: #e8ddc2;
+        font-size: 1.02rem;
+        line-height: 1.9;
+      }
+      .final-cta-actions {
+        display: flex; flex-wrap: wrap; gap: 12px; justify-content: center;
+      }
+      .final-cta-actions .btn { min-width: 180px; }
+      .btn.wa-outline {
+        border: 1.5px solid rgba(244, 236, 216, 0.65);
+        color: #f4ecd8;
+        background: transparent;
+      }
+      .btn.wa-outline:hover { background: rgba(244, 236, 216, 0.08); }
+
       [hidden] { display: none !important; }
     </style>
   </head>
@@ -512,6 +586,7 @@
         <p class="teacher">أ. حمزة صالح — مدرس التاريخ</p>
         <nav class="hero-nav" aria-label="أقسام المنصة">
           <a class="primary" href="#grades">اختار صفك وابدأ</a>
+          <button type="button" class="primary" id="open-tour">شوف المنصة من جوه</button>
           <a class="ghost" href="#parent">ولي الأمر</a>
           <a class="ghost" href="https://www.youtube.com/channel/UCcH4kQdZJrIWJ2GOe49z3Ww">شاهد درس مجاني</a>
           <a class="ghost" href="https://www.instagram.com/alsiddiq_history/">تابعنا على إنستجرام</a>
@@ -747,6 +822,19 @@
         </div>
       </section>
 
+      <!-- ===================== Final CTA ===================== -->
+      <section id="final-cta">
+        <div class="final-cta-card">
+          <p class="final-cta-kicker">ابدأ رحلة التفوق معانا</p>
+          <h2>جاهز لدراسة <span class="gold">التاريخ؟</span></h2>
+          <p class="final-cta-text">احجز مكانك دلوقتي مع أ/ حمزة صالح، وابدأ أولى خطواتك نحو الدرجة النهائية في التاريخ.</p>
+          <div class="final-cta-actions">
+            <button type="button" class="btn gold" data-open-reg data-grade="2 بكالوريا">اشترك دلوقتي</button>
+            <a class="btn wa-outline" href="https://wa.me/201509089110?text=عايز%20استفسر%20عن%20الاشتراك%20في%20منصة%20الصِّدِّيق%20في%20التاريخ" target="_blank" rel="noopener">استفسر عبر واتساب</a>
+          </div>
+        </div>
+      </section>
+
     </main>
 
     <!-- ===================== Registration form ===================== -->
@@ -863,6 +951,55 @@
           </div>
           <button type="submit" class="btn green submit-btn" id="code-submit">افتح الحصة</button>
         </form>
+      </div>
+    </div>
+
+    <!-- ===================== Tour modal: platform features ===================== -->
+    <div class="modal-overlay" id="tour-overlay" hidden>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="tour-title">
+        <button type="button" class="modal-close" id="tour-close" aria-label="إغلاق">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+        <h3 id="tour-title">شوف المنصة من جوه قبل ما تشترك</h3>
+        <p class="sub">دي المميزات اللي هتلاقيها جوه المنصة لما تشترك.</p>
+        <ul class="tour-features">
+          <li>
+            <div class="t-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+            <div>
+              <h4>حصص حصرية للمشتركين</h4>
+              <p>فيديوهات شرح مسجلة للمشتركين بس، غير الفيديوهات المجانية المتاحة للجميع على يوتيوب.</p>
+            </div>
+          </li>
+          <li>
+            <div class="t-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+            <div>
+              <h4>امتحانات إلكترونية بتصحيح فوري</h4>
+              <p>امتحانات أرشيفية للمشتركين، الدرجة بتظهر فوراً وبتتبعت للأستاذ.</p>
+            </div>
+          </li>
+          <li>
+            <div class="t-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+            <div>
+              <h4>متابعة مستمرة مع ولي الأمر</h4>
+              <p>ولي الأمر يدخل كود ابنه ويشوف درجاته والحصص اللي فتحها.</p>
+            </div>
+          </li>
+          <li>
+            <div class="t-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+            <div>
+              <h4>كود اشتراك خاص بيك</h4>
+              <p>كل طالب ليه كود اشتراك خاص، والامتحان مبيتفتحش من غيره.</p>
+            </div>
+          </li>
+          <li>
+            <div class="t-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+            <div>
+              <h4>تسجيل سريع</h4>
+              <p>استمارة واحدة بالاسم والمحافظة وأرقام التليفون، وبتستلم كود اشتراكك فوراً.</p>
+            </div>
+          </li>
+        </ul>
+        <button type="button" class="btn gold tour-reg-btn" id="tour-reg-btn">سجّل دلوقتي</button>
       </div>
     </div>
 
@@ -1243,6 +1380,44 @@
               cSubmit.textContent = "افتح الحصة";
             });
         });
+      })();
+    </script>
+
+    <script>
+      // ----- Tour modal: platform features -----
+      (function () {
+        var overlay = document.getElementById("tour-overlay");
+        var openBtn = document.getElementById("open-tour");
+        var closeBtn = document.getElementById("tour-close");
+        var regBtn = document.getElementById("tour-reg-btn");
+        var lastFocus = null;
+
+        function openTour() {
+          lastFocus = document.activeElement;
+          overlay.hidden = false;
+          document.body.classList.add("modal-open");
+          closeBtn.focus();
+        }
+        function closeTour() {
+          overlay.hidden = true;
+          document.body.classList.remove("modal-open");
+          if (lastFocus && lastFocus.focus) lastFocus.focus();
+        }
+
+        if (openBtn) openBtn.addEventListener("click", openTour);
+        if (closeBtn) closeBtn.addEventListener("click", closeTour);
+        overlay.addEventListener("click", function (e) { if (e.target === overlay) closeTour(); });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && !overlay.hidden) closeTour();
+        });
+
+        if (regBtn) {
+          regBtn.addEventListener("click", function () {
+            closeTour();
+            var opener = document.querySelector('[data-open-reg][data-grade="2 بكالوريا"]');
+            if (opener) opener.click();
+          });
+        }
       })();
     </script>
 

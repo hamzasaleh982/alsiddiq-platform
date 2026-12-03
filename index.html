@@ -476,6 +476,29 @@
       .parent-card .form-alert { margin: 16px 0 0; }
       .lesson-status { margin: 0; color: var(--green); font-weight: 700; font-size: 0.95rem; }
 
+      /* ---------- Copy / leak protection ---------- */
+      body { -webkit-user-select: none; user-select: none; }
+      input, textarea, select { -webkit-user-select: text; user-select: text; }
+      .wm-host { position: relative; }
+      .watermark {
+        position: absolute; inset: -30%;
+        display: flex; flex-wrap: wrap;
+        align-content: space-around; justify-content: space-around;
+        gap: 34px 22px;
+        transform: rotate(-24deg);
+        opacity: 0.13;
+        color: var(--green-deep);
+        font-weight: 700; font-size: 1.05rem;
+        pointer-events: none;
+        z-index: 6;
+        overflow: hidden;
+      }
+      @media (prefers-color-scheme: dark) { .watermark { color: var(--gold-soft); } }
+      .watermark span { white-space: nowrap; }
+      .wm-host .stage, .wm-host .v-body { transition: filter 0.25s ease; }
+      .wm-host.content-hidden .stage, .wm-host.content-hidden .v-body { filter: blur(16px); }
+      @media print { body { display: none !important; } }
+
       [hidden] { display: none !important; }
     </style>
   </head>
@@ -1140,6 +1163,8 @@
             .then(function (data) {
               if (!data || !data.ok) { parentError("الكود غير صحيح أو غير مسجل"); return; }
               sessionCode = code;
+              window.__alsiddiqSessionCode = code;
+              if (window.__alsiddiqOnCode) window.__alsiddiqOnCode(code);
               document.getElementById("parent-student-name").textContent =
                 pick(data, ["name", "studentName", "student"]) || "—";
 
@@ -1287,6 +1312,8 @@
                 return;
               }
               sessionCode = code;
+              window.__alsiddiqSessionCode = code;
+              if (window.__alsiddiqOnCode) window.__alsiddiqOnCode(code);
               var btn = pendingBtn;
               closeGate();
               if (btn) openLesson(btn);
@@ -1299,6 +1326,74 @@
               cSubmit.disabled = false;
               cSubmit.textContent = "افتح الحصة";
             });
+        });
+      })();
+    </script>
+
+    <script>
+      // ----- Copy / leak protection -----
+      // Blocks the right-click menu, text selection, copy/cut and the
+      // print/save/view-source shortcuts across the platform. Exclusive
+      // lessons carry a tilted watermark with the student's session code,
+      // and their content blurs whenever the page loses focus or the tab
+      // is hidden, coming back when focus returns.
+      (function () {
+        var FALLBACK = "الصِّدِّيق في التاريخ — للمشتركين فقط";
+
+        document.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+
+        function inField(node) {
+          while (node && node !== document) {
+            var t = node.tagName;
+            if (t === "INPUT" || t === "TEXTAREA" || t === "SELECT") return true;
+            node = node.parentNode;
+          }
+          return false;
+        }
+        ["copy", "cut"].forEach(function (type) {
+          document.addEventListener(type, function (e) {
+            if (!inField(e.target)) e.preventDefault();
+          });
+        });
+
+        document.addEventListener("keydown", function (e) {
+          if (!(e.ctrlKey || e.metaKey) || e.altKey) return;
+          var k = (e.key || "").toLowerCase();
+          if (k === "p" || k === "s" || k === "u") {
+            e.preventDefault();
+            e.stopPropagation();
+          }
+        }, true);
+
+        // Watermark + focus blur on the exclusive (members) lesson card.
+        var btn = document.querySelector("[data-exclusive-lesson]");
+        var card = btn ? btn.closest(".video-card") : null;
+        if (!card) return;
+        card.classList.add("wm-host");
+        var wm = document.createElement("div");
+        wm.className = "watermark";
+        wm.setAttribute("aria-hidden", "true");
+        card.appendChild(wm);
+
+        function renderWatermark() {
+          var code = window.__alsiddiqSessionCode;
+          var text = code ? String(code) : FALLBACK;
+          wm.innerHTML = "";
+          for (var i = 0; i < 14; i++) {
+            var s = document.createElement("span");
+            s.textContent = text;
+            wm.appendChild(s);
+          }
+        }
+        window.__alsiddiqOnCode = function () { renderWatermark(); };
+        renderWatermark();
+
+        function hideContent() { card.classList.add("content-hidden"); }
+        function showContent() { card.classList.remove("content-hidden"); }
+        window.addEventListener("blur", hideContent);
+        window.addEventListener("focus", showContent);
+        document.addEventListener("visibilitychange", function () {
+          if (document.hidden) hideContent(); else showContent();
         });
       })();
     </script>

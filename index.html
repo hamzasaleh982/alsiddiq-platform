@@ -328,6 +328,32 @@
       }
       .strip h3 { margin: 0; font-size: 1.45rem; line-height: 1.6; }
 
+      /* ---------- Follow / social ---------- */
+      .social-grid { display: grid; gap: 14px; grid-template-columns: 1fr; }
+      @media (min-width: 760px) { .social-grid { grid-template-columns: repeat(3, 1fr); } }
+      .social-card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 24px 22px;
+        display: flex; flex-direction: column; gap: 10px;
+        text-align: center; align-items: center;
+      }
+      .social-card .s-ic {
+        width: 56px; height: 56px; border-radius: 16px;
+        display: flex; align-items: center; justify-content: center;
+        color: #fff; flex: none;
+      }
+      .social-card .s-ic.yt { background: #c0392b; }
+      .social-card .s-ic.fb { background: #1877f2; }
+      .social-card .s-ic.ig { background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); }
+      .social-card h3 { margin: 0; font-size: 1.3rem; line-height: 1.5; }
+      .social-card .handle { color: var(--ink-soft); font-size: 0.92rem; direction: ltr; unicode-bidi: embed; margin: 0; }
+      .social-card p.desc { margin: 0; color: var(--ink-soft); font-size: 0.95rem; }
+      .social-card .btn { margin-top: auto; width: 100%; }
+      .strip-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
       footer {
         margin-top: 52px;
         border-top: 1px solid var(--line);
@@ -431,6 +457,7 @@
         <nav class="hero-nav" aria-label="أقسام المنصة">
           <a class="primary" href="#grades">اختار صفك وابدأ</a>
           <a class="ghost" href="https://www.youtube.com/channel/UCcH4kQdZJrIWJ2GOe49z3Ww">شاهد درس مجاني</a>
+          <a class="ghost" href="https://www.instagram.com/alsiddiq_history/">تابعنا على إنستجرام</a>
         </nav>
       </div>
     </header>
@@ -638,7 +665,7 @@
           </div>
           <div class="step">
             <div class="num">٣</div>
-            <h4>كلّمنا على الفيسبوك</h4>
+            <h4>كلّمنا على الفيسبوك أو إنستجرام</h4>
             <p>لتفعيل اشتراك المشتركين</p>
           </div>
           <div class="step">
@@ -664,13 +691,56 @@
         </div>
       </section>
 
+      <!-- ===================== Follow us ===================== -->
+      <section id="follow">
+        <div class="sec-head">
+          <div class="rule"></div>
+          <h2>تابعنا في كل حتة</h2>
+        </div>
+        <div class="social-grid">
+          <article class="social-card">
+            <div class="s-ic yt" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17" /><path d="m10 15 5-3-5-3z" fill="currentColor" stroke="none"/></svg>
+            </div>
+            <h3>يوتيوب</h3>
+            <p class="desc">دروس مجانية للجميع وشرح بالفيديو</p>
+            <a class="btn green" href="https://www.youtube.com/channel/UCcH4kQdZJrIWJ2GOe49z3Ww">افتح القناة</a>
+          </article>
+
+          <article class="social-card">
+            <div class="s-ic fb" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </div>
+            <h3>فيسبوك</h3>
+            <p class="desc">أخبار الدرس وتفعيل الاشتراكات والتواصل</p>
+            <a class="btn green" href="https://www.facebook.com/profile.php?id=61578315181845">افتح الصفحة</a>
+          </article>
+
+          <article class="social-card">
+            <div class="s-ic ig" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+            </div>
+            <h3>إنستجرام</h3>
+            <p class="handle">@alsiddiq_history</p>
+            <p class="desc">ريلز وملخصات سريعة ومواعيد الحصص</p>
+            <a class="btn green" href="https://www.instagram.com/alsiddiq_history/">افتح الحساب</a>
+          </article>
+        </div>
+      </section>
+
       <!-- ===================== Subscribe ===================== -->
       <div class="strip" id="subscribe">
         <h3>جاهز تبقى من المشتركين؟</h3>
-        <a class="btn gold" href="https://www.facebook.com/profile.php?id=61578315181845">
-          صفحة الفيسبوك
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
-        </a>
+        <div class="strip-actions">
+          <a class="btn gold" href="https://www.facebook.com/profile.php?id=61578315181845">
+            صفحة الفيسبوك
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </a>
+          <a class="btn gold" href="https://www.instagram.com/alsiddiq_history/">
+            إنستجرام
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </a>
+        </div>
       </div>
     </main>
 
@@ -777,6 +847,7 @@
           <a href="#tasmie">الامتحانات</a>
           <a href="https://www.youtube.com/channel/UCcH4kQdZJrIWJ2GOe49z3Ww">قناة اليوتيوب</a>
           <a href="https://www.facebook.com/profile.php?id=61578315181845">صفحة الفيسبوك</a>
+          <a href="https://www.instagram.com/alsiddiq_history/">إنستجرام</a>
         </div>
         <div>الصِّدِّيق في التاريخ — أ. حمزة صالح · تاريخ البكالوريا</div>
       </div>

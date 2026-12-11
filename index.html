@@ -3201,5 +3201,157 @@
       })();
     </script>
 
+    <!-- ===== Lesson (private) student view: inside the one platform ===== -->
+    <div id="lesson-view" hidden>
+      <div class="wrap">
+        <div class="account-page-bar">
+          <button type="button" class="btn line" id="lesson-logout">تسجيل الخروج</button>
+        </div>
+        <section>
+          <div class="sec-head"><div class="rule"></div><h2 id="lesson-title">حساب طالب الدرس</h2></div>
+          <div class="parent-card">
+            <p class="account-welcome" id="lesson-welcome"></p>
+            <div id="lesson-body"></div>
+          </div>
+        </section>
+      </div>
+    </div>
+    <script>
+      // Lesson students log in on the same platform with a distinct code
+      // (prefix DRS-), verified read-only by the same codes endpoint.
+      // Their data lives in a Google Sheet (students/sessions/grades/
+      // payments tabs, keyed by SHA-256 of the code); the embedded copy
+      // below is only a fallback if the sheet is not readable yet.
+      (function () {
+        var CODES_ENDPOINT = "https://script.google.com/macros/s/AKfycbylWQmWbL5_8NA8aFBtS598pkvThg8grDLd27lH_6jfF0d_3CIJY9fvLicrtmoww4Z68g/exec";
+        var SHEET_ID = "1cskUfg6vonm9ZAm8d_nNX487EUm_NTDkSDELdTezc_Y";
+        var FALLBACK = {};
+        FALLBACK["00cee2c11976d0e3d52a7e0dc8ff97f08d5f8047232cb943306f602f5b6271c2"] = {
+          name: "سيف تامر", grade: "2 بكالوريا", schedule: "الأحد والأربعاء",
+          paymentNote: "الشهر الجديد يبدأ الأحد 13 ديسمبر 2026 — المصاريف كل 8 حصص (الشهر)",
+          sessions: [
+            ["2026-11-11","حاضر",""],["2026-11-15","حاضر",""],["2026-11-18","حاضر",""],
+            ["2026-11-22","حاضر",""],["2026-11-29","حاضر",""],["2026-12-02","حاضر",""],
+            ["2026-12-06","حاضر",""],["2026-12-09","حاضر",""],
+            ["2026-12-13","قادمة","حصة 1 من 8 في الشهر الجديد"],["2026-12-16","قادمة","حصة 2 من 8"],
+            ["2026-12-20","قادمة","حصة 3 من 8"],["2026-12-23","قادمة","حصة 4 من 8"],
+            ["2026-12-27","قادمة","حصة 5 من 8"],["2026-12-30","قادمة","حصة 6 من 8"],
+            ["2027-01-03","قادمة","حصة 7 من 8"],["2027-01-06","قادمة","حصة 8 من 8"]
+          ],
+          grades: [
+            ["2026-12-06","تسميع","8","10","https://hamzasaleh982.github.io/alsiddiq-history/tasmie-seif-20261206.html"],
+            ["2026-12-09","تسميع الدرس الثاني — الوحدة الثالثة","11.5","15","https://hamzasaleh982.github.io/alsiddiq-history/tasmie-seif-20261209.html"]
+          ],
+          payments: [["الشهر الأول (8 حصص)","2026-11-11","تم الدفع — اكتمل الشهر في 9 ديسمبر 2026"]]
+        };
+        function sha256(text) {
+          return crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)).then(function (buf) {
+            return Array.from(new Uint8Array(buf)).map(function (b) { return b.toString(16).padStart(2, "0"); }).join("");
+          });
+        }
+        function fmtDate(v) {
+          var d = new Date(v + "T12:00:00");
+          return isNaN(d.getTime()) ? String(v) : d.toLocaleDateString("ar-EG", { weekday: "long", year: "numeric", month: "long", day: "numeric" });
+        }
+        function esc(s) { var d = document.createElement("div"); d.textContent = s == null ? "" : String(s); return d.innerHTML; }
+        function fetchTab(tab) {
+          return fetch("https://docs.google.com/spreadsheets/d/" + SHEET_ID + "/gviz/tq?tqx=out:json&sheet=" + tab)
+            .then(function (r) { return r.text(); })
+            .then(function (t) {
+              var m = t.match(/setResponse\(([\s\S]*)\);?\s*$/);
+              if (!m) throw new Error("not readable");
+              var j = JSON.parse(m[1]);
+              return (j.table.rows || []).map(function (row) {
+                return (row.c || []).map(function (c) { return c && c.v != null ? String(c.v) : ""; });
+              });
+            });
+        }
+        function loadLive(hash) {
+          return Promise.all([fetchTab("students"), fetchTab("sessions"), fetchTab("grades"), fetchTab("payments")])
+            .then(function (tabs) {
+              var st = tabs[0].filter(function (r) { return r[0] === hash; })[0];
+              if (!st) throw new Error("no student");
+              return {
+                name: st[1], grade: st[2], schedule: st[3], paymentNote: st[6],
+                sessions: tabs[1].filter(function (r) { return r[0] === hash; }).map(function (r) { return [r[1], r[2], r[3]]; }),
+                grades: tabs[2].filter(function (r) { return r[0] === hash; }).map(function (r) { return [r[1], r[2], r[3], r[4], r[5]]; }),
+                payments: tabs[3].filter(function (r) { return r[0] === hash; }).map(function (r) { return [r[1], r[2], r[3]]; })
+              };
+            });
+        }
+        function renderLesson(data) {
+          document.getElementById("lesson-welcome").textContent = "أهلاً يا " + data.name;
+          var past = data.sessions.filter(function (s) { return s[1] !== "قادمة"; });
+          var upcoming = data.sessions.filter(function (s) { return s[1] === "قادمة"; });
+          function list(items, fn) { return "<ul class='result-list'>" + items.map(fn).join("") + "</ul>"; }
+          var html = "";
+          html += "<p><strong>الصف:</strong> " + esc(data.grade) + " &nbsp;·&nbsp; <strong>مواعيد الحصص:</strong> " + esc(data.schedule) + "</p>";
+          html += "<h4>موعد الدفع</h4><p>" + esc(data.paymentNote) + "</p>";
+          if (data.payments.length) html += list(data.payments, function (p) {
+            return "<li><span class='r-main'>" + esc(p[0]) + "</span><span class='r-sub'>" + esc(fmtDate(p[1])) + " · " + esc(p[2]) + "</span></li>";
+          });
+          html += "<h4>الحصص اللي تمت (" + past.length + ")</h4>" + list(past, function (s) {
+            return "<li><span class='r-main'>" + esc(fmtDate(s[0])) + "</span><span class='r-sub'>" + esc(s[1]) + (s[2] ? " · " + esc(s[2]) : "") + "</span></li>";
+          });
+          html += "<h4>الحصص القادمة</h4>" + list(upcoming, function (s) {
+            return "<li><span class='r-main'>" + esc(fmtDate(s[0])) + "</span><span class='r-sub'>" + esc(s[2] || s[1]) + "</span></li>";
+          });
+          html += "<h4>الدرجات</h4>" + list(data.grades, function (g) {
+            var retry = g[4] ? " <a class='btn green' href='" + esc(g[4]) + "' target='_blank' rel='noopener'>إعادة التسميع</a>" : "";
+            return "<li><span class='r-main'>" + esc(g[1]) + ": " + esc(g[2]) + " من " + esc(g[3]) + "</span><span class='r-sub'>" + esc(fmtDate(g[0])) + "</span>" + retry + "</li>";
+          });
+          document.getElementById("lesson-body").innerHTML = html;
+          ["platform-view", "account-view", "parent-view", "exams-view"].forEach(function (id) {
+            var el = document.getElementById(id); if (el) el.hidden = true;
+          });
+          document.getElementById("lesson-view").hidden = false;
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+        function lessonLogin(code, alertBox, btn) {
+          btn.disabled = true; btn.textContent = "بيتحقق…";
+          fetch(CODES_ENDPOINT + "?action=parent&code=" + encodeURIComponent(code))
+            .then(function (r) { return r.json(); })
+            .then(function (data) {
+              if (!data || !data.ok) { alertBox.textContent = "الكود غير صحيح أو غير مسجل"; alertBox.hidden = false; return null; }
+              return sha256(code).then(function (hash) {
+                try { localStorage.setItem("alsiddiq-lesson-student", JSON.stringify({ code: code, name: data.name || "" })); } catch (e) {}
+                return loadLive(hash).catch(function () { return FALLBACK[hash] || null; });
+              }).then(function (lessonData) {
+                if (!lessonData) { alertBox.textContent = "الكود غير صحيح أو غير مسجل"; alertBox.hidden = false; return; }
+                renderLesson(lessonData);
+              });
+            })
+            .catch(function () { alertBox.textContent = "ماقدرناش نتحقق من الكود — اتأكد من اتصالك بالإنترنت وجرّب تاني."; alertBox.hidden = false; })
+            .then(function () { btn.disabled = false; btn.textContent = "تسجيل الدخول"; });
+        }
+        var form = document.getElementById("recovery-form");
+        if (form) {
+          form.addEventListener("submit", function (e) {
+            var input = document.getElementById("recovery-code");
+            var code = (input.value || "").trim().toUpperCase();
+            if (code.indexOf("DRS-") !== 0) return; // normal platform code: untouched flow
+            e.preventDefault(); e.stopImmediatePropagation();
+            var alertBox = document.getElementById("recovery-alert");
+            alertBox.hidden = true;
+            lessonLogin(code, alertBox, document.getElementById("recovery-submit"));
+          }, true);
+        }
+        document.getElementById("lesson-logout").addEventListener("click", function () {
+          try { localStorage.removeItem("alsiddiq-lesson-student"); } catch (e) {}
+          document.getElementById("lesson-view").hidden = true;
+          var pv = document.getElementById("platform-view"); if (pv) pv.hidden = false;
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+        // Returning lesson student on this device goes straight to his page.
+        try {
+          var saved = JSON.parse(localStorage.getItem("alsiddiq-lesson-student") || "null");
+          if (saved && saved.code && String(saved.code).indexOf("DRS-") === 0) {
+            sha256(saved.code).then(function (hash) {
+              return loadLive(hash).catch(function () { return FALLBACK[hash] || null; });
+            }).then(function (d) { if (d) renderLesson(d); });
+          }
+        } catch (e) {}
+      })();
+    </script>
   </body>
 </html>

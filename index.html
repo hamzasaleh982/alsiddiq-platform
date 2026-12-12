@@ -3238,10 +3238,7 @@
             ["2026-12-27","قادمة","حصة 5 من 8"],["2026-12-30","قادمة","حصة 6 من 8"],
             ["2027-01-03","قادمة","حصة 7 من 8"],["2027-01-06","قادمة","حصة 8 من 8"]
           ],
-          grades: [
-            ["2026-12-06","تسميع","8","10","https://hamzasaleh982.github.io/alsiddiq-history/tasmie-seif-20261206.html"],
-            ["2026-12-09","تسميع الدرس الثاني — الوحدة الثالثة","11.5","15","https://hamzasaleh982.github.io/alsiddiq-history/tasmie-seif-20261209.html"]
-          ],
+          grades: [],
           payments: [["الشهر الأول (8 حصص)","2026-11-11","تم الدفع — اكتمل الشهر في 9 ديسمبر 2026"]]
         };
         function sha256(text) {
@@ -3296,10 +3293,10 @@
           html += "<h4>الحصص القادمة</h4>" + list(upcoming, function (s) {
             return "<li><span class='r-main'>" + esc(fmtDate(s[0])) + "</span><span class='r-sub'>" + esc(s[2] || s[1]) + "</span></li>";
           });
-          html += "<h4>الدرجات</h4>" + list(data.grades, function (g) {
+          html += "<h4>الدرجات</h4>" + (data.grades.length ? list(data.grades, function (g) {
             var retry = g[4] ? " <a class='btn green' href='" + esc(g[4]) + "' target='_blank' rel='noopener'>إعادة التسميع</a>" : "";
             return "<li><span class='r-main'>" + esc(g[1]) + ": " + esc(g[2]) + " من " + esc(g[3]) + "</span><span class='r-sub'>" + esc(fmtDate(g[0])) + "</span>" + retry + "</li>";
-          });
+          }) : "<p>مفيش درجات لسه</p>");
           document.getElementById("lesson-body").innerHTML = html;
           ["platform-view", "account-view", "parent-view", "exams-view"].forEach(function (id) {
             var el = document.getElementById(id); if (el) el.hidden = true;

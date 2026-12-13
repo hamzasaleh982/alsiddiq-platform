@@ -3298,23 +3298,25 @@
           html += "<h4>الحصص القادمة</h4>" + list(upcoming, function (s) {
             return "<li><span class='r-main'>" + esc(fmtDate(s[0])) + "</span><span class='r-sub'>" + esc(s[2] || s[1]) + "</span></li>";
           });
-          html += "<h4>التسميعات</h4><button type='button' class='btn green' id='lesson-tasmieat-btn'>التسميعات</button>"
+          html += "<h4>التسميعات</h4>";
+          html += "<p><strong>درجات الطالب</strong></p>" + (data.grades.length ? list(data.grades, function (g) {
+            var retry = g[4] ? " <a class='btn green' href='" + esc(g[4]) + "' target='_blank' rel='noopener'>التسميع</a>" : "";
+            return "<li><span class='r-main'>" + esc(g[1]) + "</span><span class='r-sub'>الدرجة: " + esc(g[2]) + " من " + esc(g[3]) + " · " + esc(fmtDate(g[0])) + "</span>" + retry + "</li>";
+          }) : "<p>مفيش درجات لسه</p>");
+          html += "<p><strong>تسميعات إلكترونية للمراجعة</strong></p>"
+            + "<button type='button' class='btn green' id='lesson-tasmieat-btn'>تسميعات إلكترونية للمراجعة</button>"
             + "<div id='lesson-tasmieat' hidden>" + list([
               ["تسميع الدرس الثاني — الوحدة الثالثة (9 ديسمبر 2026)","https://hamzasaleh982.github.io/alsiddiq-history/tasmie-seif-20261209.html"],
               ["تسميع 6 ديسمبر 2026","https://hamzasaleh982.github.io/alsiddiq-history/tasmie-seif-20261206.html"]
             ], function (t) {
               return "<li><span class='r-main'>" + esc(t[0]) + "</span> <a class='btn green' href='" + esc(t[1]) + "' target='_blank' rel='noopener'>حل التسميع</a></li>";
             }) + "</div>";
-          html += "<h4>الدرجات</h4>" + (data.grades.length ? list(data.grades, function (g) {
-            var retry = g[4] ? " <a class='btn green' href='" + esc(g[4]) + "' target='_blank' rel='noopener'>إعادة التسميع</a>" : "";
-            return "<li><span class='r-main'>" + esc(g[1]) + ": " + esc(g[2]) + " من " + esc(g[3]) + "</span><span class='r-sub'>" + esc(fmtDate(g[0])) + "</span>" + retry + "</li>";
-          }) : "<p>مفيش درجات لسه</p>");
           document.getElementById("lesson-body").innerHTML = html;
           var tb = document.getElementById("lesson-tasmieat-btn");
           if (tb) tb.addEventListener("click", function () {
             var box = document.getElementById("lesson-tasmieat");
             box.hidden = !box.hidden;
-            tb.textContent = box.hidden ? "التسميعات" : "اقفل التسميعات";
+            tb.textContent = box.hidden ? "تسميعات إلكترونية للمراجعة" : "اقفل التسميعات";
           });
           ["platform-view", "account-view", "parent-view", "exams-view"].forEach(function (id) {
             var el = document.getElementById(id); if (el) el.hidden = true;

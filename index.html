@@ -1124,6 +1124,11 @@
           <h2>دروسك — 2 بكالوريا</h2>
         </div>
         <div id="lessons-units" class="units-list"></div>
+        <div id="subscriber-tasmieat">
+          <h3>تسميعات إلكترونية للمراجعة</h3>
+          <p>اختار الدرس، وهيظهر لك التسميعان بتوعه.</p>
+          <div id="subscriber-tasmieat-list"></div>
+        </div>
         <div class="lesson-panel" id="lesson-panel" hidden>
           <div class="grid2">
             <div class="lesson-slot">
@@ -2412,6 +2417,58 @@
         // 2 بكالوريا AND that carries a code. Registration alone (code:
         // null) never reveals it, and neither does the legacy
         // alsiddiq-registered-grade key.
+
+        // Electronic tasmeeat: shared by 2 بكالوريا subscribers and the
+        // lesson-student account. Clicking a lesson reveals its two
+        // tasmeeat; each unit ends with its unit exam. Lessons with a
+        // third training stay hidden until Hamza
+        // decides their split.
+        var TASMEAT_BASE = "https://hamzasaleh982.github.io/alsiddiq-history/";
+        var TASMEAT_UNITS = [
+          { unit: "الوحدة الأولى", exam: "exam-u1.html", lessons: [
+            ["بناء الدولة المصرية", "tasmie-u1l1-1.html", "tasmie-u1l1-2.html"],
+            ["المقاومة وطرد الهكسوس", "tasmie-u1l2-1.html", "tasmie-u1l2-2.html"],
+            ["التحولات الكبرى بالعهد الوسيط", "tasmie-u1l3-1.html", "tasmie-u1l3-2.html"],
+            ["التحولات الكبرى بالعصر الحديث", "tasmie-u1l4-1.html", "tasmie-u1l4-2.html"]
+          ]},
+          { unit: "الوحدة الثانية", exam: "exam-u2.html", lessons: [
+            ["صمود الشعب المصري ومقاومة الاحتلال", "tasmie-u2l2-1.html", "tasmie-u2l2-2.html"],
+            ["ثورة 23 يوليو 1952", "tasmie-u2l3-1.html", "tasmie-u2l3-2.html"]
+          ]},
+          { unit: "الوحدة الثالثة", exam: "exam-u3.html", lessons: [
+            ["حركات التحرر ضد الاحتلال البريطاني والإسباني", "tasmie-u3l2-1.html", "tasmie-u3l2-2.html"],
+            ["مرتكزات الدور المصري إقليمياً ودولياً", "tasmie-u3l3-1.html", "tasmie-u3l3-2.html"],
+            ["دور مصر في دعم حركات التحرر الوطني", "tasmie-u3l4-1.html", "tasmie-u3l4-2.html"]
+          ]}
+        ];
+        function tasmeeatHtml(prefix) {
+          var html = "";
+          TASMEAT_UNITS.forEach(function (u, ui) {
+            html += "<h4>" + u.unit + "</h4>";
+            u.lessons.forEach(function (l, li) {
+              var id = prefix + "-tasmieat-" + ui + "-" + li;
+              html += "<p><button type='button' class='btn line' data-tasmieat-toggle='" + id + "'>" + l[0] + "</button></p>"
+                + "<div id='" + id + "' hidden>"
+                + "<p><a class='btn green' href='" + TASMEAT_BASE + l[1] + "' target='_blank' rel='noopener'>التسميع الأول — حل التسميع</a> "
+                + "<a class='btn green' href='" + TASMEAT_BASE + l[2] + "' target='_blank' rel='noopener'>التسميع الثاني — حل التسميع</a></p></div>";
+            });
+            html += "<p><a class='btn green' href='" + TASMEAT_BASE + u.exam + "' target='_blank' rel='noopener'>اختبار نهاية " + u.unit + " — حل الاختبار</a></p>";
+          });
+          return html;
+        }
+        function wireTasmeeatToggles(root) {
+          root.querySelectorAll("[data-tasmieat-toggle]").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+              var box = document.getElementById(btn.getAttribute("data-tasmieat-toggle"));
+              if (box) box.hidden = !box.hidden;
+            });
+          });
+        }
+        window.__alsiddiqTasmeeatHtml = tasmeeatHtml;
+        window.__alsiddiqWireTasmeeat = wireTasmeeatToggles;
+        var subList = document.getElementById("subscriber-tasmieat-list");
+        if (subList) { subList.innerHTML = tasmeeatHtml("sub"); wireTasmeeatToggles(subList); }
+
         function showLessons() {
           var student = null;
           try {
@@ -3307,12 +3364,7 @@
           }) : "<p>مفيش درجات لسه</p>");
           html += "<p><strong>تسميعات إلكترونية للمراجعة</strong></p>"
             + "<button type='button' class='btn green' id='lesson-tasmieat-btn'>تسميعات إلكترونية للمراجعة</button>"
-            + "<div id='lesson-tasmieat' hidden>" + list([
-              ["تسميع الدرس الثاني — الوحدة الثالثة","https://hamzasaleh982.github.io/alsiddiq-history/tasmie-seif-20261209.html"],
-              ["تسميع آليات السيطرة الاستعمارية البريطانية","https://hamzasaleh982.github.io/alsiddiq-history/tasmie-seif-20261206.html"]
-            ], function (t) {
-              return "<li><span class='r-main'>" + esc(t[0]) + "</span> <a class='btn green' href='" + esc(t[1]) + "' target='_blank' rel='noopener'>حل التسميع</a></li>";
-            }) + "</div>";
+            + "<div id='lesson-tasmieat' hidden>" + window.__alsiddiqTasmeeatHtml("lesson") + "</div>";
           document.getElementById("lesson-body").innerHTML = html;
           var ub = document.getElementById("lesson-upcoming-btn");
           if (ub) ub.addEventListener("click", function () {
@@ -3326,6 +3378,8 @@
             box.hidden = !box.hidden;
             tb.textContent = box.hidden ? "تسميعات إلكترونية للمراجعة" : "اقفل التسميعات";
           });
+          var lbox = document.getElementById("lesson-tasmieat");
+          if (lbox) window.__alsiddiqWireTasmeeat(lbox);
           ["platform-view", "account-view", "parent-view", "exams-view"].forEach(function (id) {
             var el = document.getElementById(id); if (el) el.hidden = true;
           });

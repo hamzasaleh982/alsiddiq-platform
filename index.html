@@ -3230,16 +3230,13 @@
           name: "سيف تامر", grade: "2 بكالوريا", schedule: "الأحد والأربعاء",
           paymentNote: "الشهر الجديد يبدأ الأحد 13 ديسمبر 2026 — المصاريف كل 8 حصص (الشهر)",
           sessions: [
-            ["2026-11-11","حاضر",""],["2026-11-15","حاضر",""],["2026-11-18","حاضر",""],
-            ["2026-11-22","حاضر",""],["2026-11-29","حاضر",""],["2026-12-02","حاضر",""],
-            ["2026-12-06","حاضر",""],["2026-12-09","حاضر",""],
-            ["2026-12-13","قادمة","حصة 1 من 8 في الشهر الجديد"],["2026-12-16","قادمة","حصة 2 من 8"],
+            ["2026-12-13","قادمة","حصة 1 من 8"],["2026-12-16","قادمة","حصة 2 من 8"],
             ["2026-12-20","قادمة","حصة 3 من 8"],["2026-12-23","قادمة","حصة 4 من 8"],
             ["2026-12-27","قادمة","حصة 5 من 8"],["2026-12-30","قادمة","حصة 6 من 8"],
             ["2027-01-03","قادمة","حصة 7 من 8"],["2027-01-06","قادمة","حصة 8 من 8"]
           ],
           grades: [],
-          payments: [["الشهر الأول (8 حصص)","2026-11-11","تم الدفع — اكتمل الشهر في 9 ديسمبر 2026"]]
+          payments: []
         };
         function sha256(text) {
           return crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)).then(function (buf) {
@@ -3284,10 +3281,19 @@
           var html = "";
           html += "<p><strong>الصف:</strong> " + esc(data.grade) + " &nbsp;·&nbsp; <strong>مواعيد الحصص:</strong> " + esc(data.schedule) + "</p>";
           html += "<h4>موعد الدفع</h4><p>" + esc(data.paymentNote) + "</p>";
-          if (data.payments.length) html += list(data.payments, function (p) {
-            return "<li><span class='r-main'>" + esc(p[0]) + "</span><span class='r-sub'>" + esc(fmtDate(p[1])) + " · " + esc(p[2]) + "</span></li>";
-          });
-          html += "<h4>الحصص اللي تمت (" + past.length + ")</h4>" + list(past, function (s) {
+          // A finished month (8 sessions) disappears; only the current
+          // month shows, as a circle that fills with each session done.
+          var doneInMonth = past.length % 8;
+          var monthSessions = past.slice(past.length - doneInMonth).concat(upcoming.slice(0, 8 - doneInMonth));
+          var pct = Math.round(doneInMonth / 8 * 100);
+          var circ = 2 * Math.PI * 52;
+          html += "<h4>حصص الشهر</h4><div style='display:flex;justify-content:center;margin:8px 0 4px'>"
+            + "<svg width='140' height='140' viewBox='0 0 140 140' role='img' aria-label='" + doneInMonth + " من 8 حصص'>"
+            + "<circle cx='70' cy='70' r='52' fill='none' stroke='rgba(255,255,255,.14)' stroke-width='12'/>"
+            + "<circle cx='70' cy='70' r='52' fill='none' stroke='#2fbf71' stroke-width='12' stroke-linecap='round' stroke-dasharray='" + circ.toFixed(1) + "' stroke-dashoffset='" + (circ * (1 - doneInMonth / 8)).toFixed(1) + "' transform='rotate(-90 70 70)'/>"
+            + "<text x='70' y='66' text-anchor='middle' fill='currentColor' font-size='26' font-weight='700'>" + doneInMonth + " من 8</text>"
+            + "<text x='70' y='90' text-anchor='middle' fill='currentColor' font-size='13' opacity='.75'>حصص الشهر</text></svg></div>";
+          if (doneInMonth) html += list(monthSessions.slice(0, doneInMonth), function (s) {
             return "<li><span class='r-main'>" + esc(fmtDate(s[0])) + "</span><span class='r-sub'>" + esc(s[1]) + (s[2] ? " · " + esc(s[2]) : "") + "</span></li>";
           });
           html += "<h4>الحصص القادمة</h4>" + list(upcoming, function (s) {

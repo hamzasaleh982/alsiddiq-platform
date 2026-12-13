@@ -3295,9 +3295,11 @@
           if (doneInMonth) html += list(monthSessions.slice(0, doneInMonth), function (s) {
             return "<li><span class='r-main'>" + esc(fmtDate(s[0])) + "</span><span class='r-sub'>" + esc(s[1]) + (s[2] ? " · " + esc(s[2]) : "") + "</span></li>";
           });
-          html += "<h4>الحصص القادمة</h4>" + list(upcoming, function (s) {
-            return "<li><span class='r-main'>" + esc(fmtDate(s[0])) + "</span><span class='r-sub'>" + esc(s[2] || s[1]) + "</span></li>";
-          });
+          html += "<h4>ايام الحصص القادمة</h4>"
+            + "<button type='button' class='btn green' id='lesson-upcoming-btn'>ايام الحصص القادمة</button>"
+            + "<div id='lesson-upcoming' hidden>" + list(upcoming, function (s) {
+              return "<li><span class='r-main'>" + esc(fmtDate(s[0])) + "</span><span class='r-sub'>" + esc(s[2] || s[1]) + "</span></li>";
+            }) + "</div>";
           html += "<h4>التسميعات</h4>";
           html += "<p><strong>درجات الطالب</strong></p>" + (data.grades.length ? list(data.grades, function (g) {
             var retry = g[4] ? " <a class='btn green' href='" + esc(g[4]) + "' target='_blank' rel='noopener'>التسميع</a>" : "";
@@ -3312,6 +3314,12 @@
               return "<li><span class='r-main'>" + esc(t[0]) + "</span> <a class='btn green' href='" + esc(t[1]) + "' target='_blank' rel='noopener'>حل التسميع</a></li>";
             }) + "</div>";
           document.getElementById("lesson-body").innerHTML = html;
+          var ub = document.getElementById("lesson-upcoming-btn");
+          if (ub) ub.addEventListener("click", function () {
+            var ubox = document.getElementById("lesson-upcoming");
+            ubox.hidden = !ubox.hidden;
+            ub.textContent = ubox.hidden ? "ايام الحصص القادمة" : "اقفل ايام الحصص القادمة";
+          });
           var tb = document.getElementById("lesson-tasmieat-btn");
           if (tb) tb.addEventListener("click", function () {
             var box = document.getElementById("lesson-tasmieat");

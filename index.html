@@ -3227,7 +3227,7 @@
         var SHEET_ID = "1cskUfg6vonm9ZAm8d_nNX487EUm_NTDkSDELdTezc_Y";
         var FALLBACK = {};
         FALLBACK["00cee2c11976d0e3d52a7e0dc8ff97f08d5f8047232cb943306f602f5b6271c2"] = {
-          name: "سيف تامر", grade: "2 بكالوريا", schedule: "الأحد والأربعاء",
+          name: "سيف تامر", grade: "2 بكالوريا", schedule: "الأحد والأربعاء الساعة 5:30",
           paymentNote: "الشهر الجديد يبدأ الأحد 13 ديسمبر 2026 — المصاريف كل 8 حصص (الشهر)",
           sessions: [
             ["2026-12-13","قادمة","حصة 1 من 8"],["2026-12-16","قادمة","حصة 2 من 8"],
@@ -3279,8 +3279,7 @@
           var upcoming = data.sessions.filter(function (s) { return s[1] === "قادمة"; });
           function list(items, fn) { return "<ul class='result-list'>" + items.map(fn).join("") + "</ul>"; }
           var html = "";
-          html += "<p><strong>الصف:</strong> " + esc(data.grade) + " &nbsp;·&nbsp; <strong>مواعيد الحصص:</strong> " + esc(data.schedule) + "</p>";
-          html += "<h4>موعد الدفع</h4><p>" + esc(data.paymentNote) + "</p>";
+          html += "<p><strong>الصف:</strong> " + esc(data.grade) + " &nbsp;·&nbsp; <strong>مواعيد الحصص:</strong> " + esc(data.schedule.indexOf("5:30") >= 0 ? data.schedule : data.schedule + " الساعة 5:30") + "</p>";
           // A finished month (8 sessions) disappears; only the current
           // month shows, as a circle that fills with each session done.
           var doneInMonth = past.length % 8;
